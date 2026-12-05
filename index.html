@@ -1868,10 +1868,20 @@ Yalnız ezme kuralları; bu blok silinirse görünüm önceki hâline döner
 
 /* 4) Hero: tek ana düğme, WhatsApp ikincil, taksit sade bağlantı */
 .home-hero-wa { min-height: 46px; }
-.home-hero-tk { min-height: 44px; padding: 0 4px; border: 0; background: none; color: #C9D2E6; font-weight: 500; }
-.home-hero-tk:hover { background: none; color: #FFFFFF; text-decoration: underline; text-underline-offset: 3px; }
-@media (min-width: 481px) { .home-hero-tk { flex-basis: 100%; justify-content: flex-start; } }
-
+/* Taksit: dikkat çeken kırmızı vurgulu rozet (2026-12-05) */
+.home-hero-tk { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 8px 8px 8px 10px; border-radius: 16px;
+  border: 1px solid rgba(230,57,70,.55); background: linear-gradient(0deg, rgba(230,57,70,.16), rgba(230,57,70,.16)), #0B1020;
+  color: #F5F5F7; text-align: left; letter-spacing: 0; box-shadow: 0 0 0 4px rgba(230,57,70,.08); }
+.home-hero-tk:hover { background: linear-gradient(0deg, rgba(230,57,70,.24), rgba(230,57,70,.24)), #0B1020; text-decoration: none; }
+.home-hero-tk .tk-ic { flex: 0 0 auto; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--accent); color: #fff; }
+.home-hero-tk .tk-ic svg.icon { transform: none; font-size: 22px; }
+.home-hero-tk .tk-txt { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; line-height: 1.2; }
+.home-hero-tk .tk-txt b { font-size: 16px; font-weight: 700; }
+.home-hero-tk .tk-txt small { font-size: 12px; font-weight: 500; color: #C4CAD6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.home-hero-tk .tk-go { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px; min-height: 40px; padding: 0 12px; border-radius: 10px; background: #F5F5F7; color: #0A0A0A; font-size: 14px; font-weight: 700; }
+.home-hero-tk .tk-go svg.icon { transform: rotate(180deg); font-size: 14px; }
+@media (min-width: 481px) { .home-hero-tk { flex-basis: 100%; max-width: 460px; } }
+@media (max-width: 369px) { .home-hero-tk .tk-go-t { display: none; } .home-hero-tk .tk-go { padding: 0 12px; } .home-hero-tk .tk-txt b { font-size: 15px; } }
 /* 5) Buzlu cam yalnız üst ve alt menüde kalsın (kart kalpleri ve
    pencerelerde kaldırıldı: ucuz telefonlarda kaydırma akıcılaşır) */
 .fav { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--surface-2); }
@@ -1911,7 +1921,7 @@ Yalnız ezme kuralları; bu blok silinirse görünüm önceki hâline döner
   <symbol id="ic-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8"></rect><rect x="13" y="3" width="8" height="8"></rect><rect x="3" y="13" width="8" height="8"></rect><rect x="13" y="13" width="8" height="8"></rect></symbol>
   <symbol id="ic-battery" viewBox="0 0 24 24"><rect x="2" y="7" width="17" height="10" rx="1.5"></rect><line x1="22" y1="10.5" x2="22" y2="13.5"></line></symbol>
   <symbol id="ic-camera" viewBox="0 0 24 24"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"></path><circle cx="12" cy="13.5" r="3.5"></circle></symbol>
-  <symbol id="ic-tag" viewBox="0 0 24 24"><path d="M12.6 3H4v8.6L13.4 21l8.6-8.6z"></path><circle cx="8" cy="8" r="1.4"></circle></symbol>
+  <symbol id="ic-card" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"></rect><path d="M2.5 10h19M6.5 15h4"></path></symbol><symbol id="ic-tag" viewBox="0 0 24 24"><path d="M12.6 3H4v8.6L13.4 21l8.6-8.6z"></path><circle cx="8" cy="8" r="1.4"></circle></symbol>
   <symbol id="ic-bolt" viewBox="0 0 24 24"><polygon points="13 2 4 14 11 14 10 22 20 9 13 9 13 2"></polygon></symbol>
   <symbol id="ic-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></symbol>
   <symbol id="ic-search-ext" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"></circle><line x1="20" y1="20" x2="14.7" y2="14.7"></line></symbol>
@@ -1975,7 +1985,7 @@ Yalnız ezme kuralları; bu blok silinirse görünüm önceki hâline döner
       <div class="home-hero-actions">
         <a href="#catalogEntry" class="home-hero-cta">Cihazları Keşfet <svg class="icon" aria-hidden="true"><use href="#ic-chevron"></use></svg></a>
         <a href="https://wa.me/905424818255?text=Merhaba%20M%C4%B0X%20GSM%2C%20katalog%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer" class="home-hero-wa"><svg class="icon" aria-hidden="true"><use href="#ic-chat"></use></svg> WhatsApp'tan Sor</a>
-        <a href="taksit/" class="home-hero-tk">Kredi kartına 8 taksit · Hesapla <svg class="icon" aria-hidden="true"><use href="#ic-chevron"></use></svg></a>
+        <a href="taksit/" class="home-hero-tk"><span class="tk-ic" aria-hidden="true"><svg class="icon"><use href="#ic-card"></use></svg></span><span class="tk-txt"><b>Kredi kartına 8 taksit</b><small>Aylık tutarı hemen görün</small></span><span class="tk-go"><span class="tk-go-t">Hesapla</span> <svg class="icon" aria-hidden="true"><use href="#ic-chevron"></use></svg></span></a>
       </div>
     </div>
     <div class="home-hero-stage" id="heroStage">
