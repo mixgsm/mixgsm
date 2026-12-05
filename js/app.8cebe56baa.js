@@ -256,6 +256,7 @@ function displaySpec(kind, value) {
 const TAKSIT_COUNT = 3;
 const TAKSIT_RATE = 0.13; // %13 (Kasim 2026'da artirildi); laptopta afis fiyati taksitPrice esas
 const TAKSIT_CARDS = 'Yapı Kredi World, VakıfBank World, QNB ve Enpara kredi kartları';
+const TAKSIT_MAX = 8; // Aralik 2026: 8 aya kadar taksit; tutarlari musteri /taksit hesaplayicisinda bulur
 function taksitInfo(price, fixedTotal) {
   if (typeof price !== 'number' || !isFinite(price) || price <= 0) return null;
   if (typeof fixedTotal === 'number' && isFinite(fixedTotal) && fixedTotal >= price) {
@@ -268,29 +269,23 @@ function taksitInfo(price, fixedTotal) {
 // Kart altı tek satır (HTML). Yalnız sayı + sabit metin içerir.
 function taksitCardLine(price, available, fixedTotal) {
   const t = available ? taksitInfo(price, fixedTotal) : null;
-  return t ? `<span class="taksit-line">${TAKSIT_COUNT} taksit: ${TAKSIT_COUNT} × ${fmt(t.monthly)} TL</span>` : '';
+  return t ? `<span class="taksit-line">Kredi kartına ${TAKSIT_MAX} aya kadar taksit</span>` : '';
 }
 // Ürün penceresindeki taksit kutusu (DOM/textContent ile yazılır).
 function renderTaksitBox(id, price, available, fixedTotal) {
   const box = document.getElementById(id);
   if (!box) return;
-  const t = available ? taksitInfo(price, fixedTotal) : null;
+  // Aralik 2026 (sahip karari): pencerede taksit rakami gosterilmez; yalnizca
+  // hesaplayiciya giden dugme. Musteri tutari /taksit sayfasinda kendisi bulur.
+  const ok = available && typeof price === 'number' && isFinite(price) && price > 0;
   box.textContent = '';
-  box.hidden = !t;
-  if (!t) return;
-  const main = document.createElement('div');
-  main.className = 'taksit-main';
-  const label = document.createElement('span');
-  label.textContent = `Kredi kartına ${TAKSIT_COUNT} taksit`;
-  const amount = document.createElement('strong');
-  amount.textContent = `${TAKSIT_COUNT} × ${fmt(t.monthly)} TL`;
-  main.appendChild(label);
-  main.appendChild(amount);
-  const note = document.createElement('p');
-  note.className = 'taksit-note';
-  note.textContent = `Toplam ${t.fixed ? '' : 'yaklaşık '}${fmt(t.total)} TL. Geçerli kartlar: ${TAKSIT_CARDS}. Ödemeyi, size göndereceğimiz QR kodla kendi banka uygulamanızdan yaparsınız. Kesin tutarı WhatsApp'tan teyit ederiz.`;
-  box.appendChild(main);
-  box.appendChild(note);
+  box.hidden = !ok;
+  if (!ok) return;
+  const link = document.createElement('a');
+  link.className = 'taksit-link';
+  link.href = '/taksit/?fiyat=' + Math.round(price);
+  link.textContent = 'Kredi kartı taksit hesapla →';
+  box.appendChild(link);
 }
 
 // PERFORMANS: arama/filtre/görsel eşleştirme aynı metinleri defalarca
@@ -5725,6 +5720,78 @@ function renderRecentStrip() {
     if (document.readyState === 'complete') whenIdle();
     else window.addEventListener('load', whenIdle, { once: true });
   } catch (e) {}
+})();
+
+
+// ================================================================
+// TAKSIT 2026-12-05: ana sayfa "Taksit Hesaplama" bolumu (#taksitHesapla).
+// HESAP: pesin + pesin*%vade + (pesin*%vade)*%vade, 100 TL'ye yukari yuvarlanir.
+// ORANLAR taksit/taksit.js ile AYNI olmali (scripts/tests/taksit.test.js kontrol eder).
+// ================================================================
+const TAKSIT_VADE = { 2: 9, 3: 11, 4: 14, 5: 16, 6: 18, 7: 20, 8: 22 };
+(function initHomeTaksit() {
+  const input = document.getElementById('tkFiyat');
+  const monthsBox = document.getElementById('tkMonths');
+  if (!input || !monthsBox) return;
+  const aylar = Object.keys(TAKSIT_VADE).map(Number);
+  let sel = 3;
+  const tl = n => Math.round(n).toLocaleString('tr-TR') + ' ₺';
+  const hesapla = (pesin, ay) => {
+    const r = TAKSIT_VADE[ay] / 100;
+    const a = pesin * r;
+    const toplam = Math.ceil((pesin + a + a * r) / 100) * 100;
+    return { toplam, aylik: toplam / ay };
+  };
+  aylar.forEach(m => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = String(m);
+    b.dataset.m = String(m);
+    b.setAttribute('aria-label', m + ' taksit');
+    monthsBox.appendChild(b);
+  });
+  const fiyat = () => parseInt(input.value.replace(/\D/g, ''), 10) || 0;
+  function ciz() {
+    const p = fiyat();
+    monthsBox.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.m === sel)));
+    document.getElementById('tkRLbl').textContent = sel + ' taksit · aylık';
+    const tbody = document.getElementById('tkTbl');
+    tbody.textContent = '';
+    const wa = document.getElementById('tkWa');
+    if (!p) {
+      document.getElementById('tkMonthly').textContent = '—';
+      document.getElementById('tkTotal').textContent = '—';
+      const tr = document.createElement('tr');
+      const td = document.createElement('td');
+      td.colSpan = 3; td.className = 'tk-empty';
+      td.textContent = 'Fiyatı yazınca tüm seçenekler burada görünür.';
+      tr.appendChild(td); tbody.appendChild(tr);
+      wa.href = 'https://wa.me/905424818255?text=' + encodeURIComponent('Merhaba, kredi kartı taksit hakkında bilgi almak istiyorum.');
+      return;
+    }
+    const h = hesapla(p, sel);
+    document.getElementById('tkMonthly').textContent = tl(h.aylik) + ' / ay';
+    document.getElementById('tkTotal').textContent = tl(h.toplam);
+    aylar.forEach(m => {
+      const x = hesapla(p, m);
+      const tr = document.createElement('tr');
+      tr.dataset.m = String(m);
+      if (m === sel) tr.className = 'on';
+      [m + ' taksit', tl(x.aylik), tl(x.toplam)].forEach(t => { const td = document.createElement('td'); td.textContent = t; tr.appendChild(td); });
+      tbody.appendChild(tr);
+    });
+    wa.href = 'https://wa.me/905424818255?text=' + encodeURIComponent(
+      'Merhaba, peşin fiyatı ' + tl(p) + ' olan ürünü ' + sel + ' taksitle (' + sel + ' × ' + tl(h.aylik) + ', toplam ' + tl(h.toplam) + ') almak istiyorum.');
+  }
+  input.addEventListener('input', () => {
+    const d = input.value.replace(/\D/g, '').replace(/^0+/, '').slice(0, 8);
+    input.value = d ? parseInt(d, 10).toLocaleString('tr-TR') : '';
+    ciz();
+  });
+  input.addEventListener('keydown', e => { if (e.key === 'Enter') input.blur(); });
+  monthsBox.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { sel = +b.dataset.m; ciz(); } });
+  document.getElementById('tkTbl').addEventListener('click', e => { const tr = e.target.closest('tr[data-m]'); if (tr) { sel = +tr.dataset.m; ciz(); } });
+  ciz();
 })();
 
 })();

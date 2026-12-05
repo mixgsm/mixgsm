@@ -61,7 +61,9 @@ test("fiyatli, stokta olan urunde teklif (Offer) ve taksit var; satilan laptop a
   assert.equal(ld["@type"], "Product");
   assert.equal(ld.offers.price, priced.price);
   assert.equal(ld.offers.priceCurrency, "TRY");
-  assert.match(html, /Kredi kartına 3 taksit/);
+  assert.match(html, /Kredi kartına 8 aya kadar taksit/);
+  assert.match(html, new RegExp(`href="/taksit/\\?fiyat=${priced.price}"`));
+  assert.ok(!/\d+ × [\d.]+ TL/.test(html), "sayfada taksit rakami olmamali");
   assert.match(html, /<meta name="robots" content="index, follow">/);
 
   const sold = built.pages.find((p) => p.sold);

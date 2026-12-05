@@ -104,7 +104,7 @@ function loadSiteRules(siteRoot) {
     sliceBetween(source, "function productWhatsappText(", "\n}\n") + "\n}",
     sliceBetween(source, "function laptopBaseSlug(", "function findLaptopBySlug("),
     sliceBetween(source, "function normalizeTR(", "\n// İşletme sahibinin seçim"),
-    ";({ displaySpec, taksitInfo, TAKSIT_COUNT, TAKSIT_CARDS, productWhatsappText, laptopSlugOf })",
+    ";({ displaySpec, taksitInfo, TAKSIT_COUNT, TAKSIT_CARDS, TAKSIT_MAX, productWhatsappText, laptopSlugOf })",
   ].join("\n");
   const api = vm.runInNewContext(code, {}, { filename: "js/app.js#urun-sayfasi-kurallari" });
   ["displaySpec", "taksitInfo", "productWhatsappText", "laptopSlugOf"].forEach((k) => {
@@ -307,6 +307,7 @@ table.cmp th,table.cmp td{padding-right:10px}
 table.cmp thead th{color:var(--text);font-weight:700;width:auto}
 table.cmp tbody th{width:28%}
 .stockline.out{color:var(--accent)}
+.taksit-btn{display:flex;justify-content:center;margin:16px 0 0;width:100%;background:var(--text);color:var(--bg);border-color:var(--text);font-weight:700}
 .taksit{margin:16px 0 0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
 .taksit b{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;font-size:15px;font-weight:600}
 .taksit p{margin:6px 0 0;font-size:13px;line-height:1.5;color:var(--muted)}
@@ -406,7 +407,7 @@ function renderProductPage(pg, all, biz, rules, token) {
   const specText = pg.specs.slice(0, 5).map((r) => `${r[0]}: ${r[1]}`).join(", ");
   // Google'da gorunen aciklama: once fiyat, sonra sigdigi kadar ozellik, en sonda
   // kargo/taksit. ~155 karakteri gecmez (kelime ortasindan kesilmez).
-  const closing = `Ücretsiz kargo${taksit ? `, ${rules.TAKSIT_COUNT} taksit` : ""}.`;
+  const closing = `Ücretsiz kargo${taksit ? `, ${rules.TAKSIT_MAX} aya kadar taksit` : ""}.`;
   const lead = `${pg.name}${pg.price !== null ? ` fiyatı ${fmtNum(pg.price)} TL.` : ": güncel fiyatı WhatsApp’tan sorun."}`;
   const specBits = pg.specs.filter((r) => r[0] !== "Durum").slice(0, 4).map((r) => `${r[0]}: ${r[1]}.`);
   const description = pg.sold
@@ -502,7 +503,7 @@ ${pg.image ? `<div class="stage"><img src="${esc(pg.image)}" alt="${esc(pg.name)
 <h1>${esc(pg.name)}</h1>
 ${pg.keySpecs ? `<p class="keyspecs">${esc(pg.keySpecs)}</p>\n` : ""}<p class="price${pg.sold || pg.price === null ? " ask" : ""}">${esc(priceText(pg))}</p>
 <p class="stockline ${stockClass}">${esc(stockLabel)}</p>
-${taksit ? `<div class="taksit"><b><span>Kredi kartına ${rules.TAKSIT_COUNT} taksit</span><span>${rules.TAKSIT_COUNT} × ${fmtNum(taksit.monthly)} TL</span></b><p>Toplam ${taksit.fixed ? "" : "yaklaşık "}${fmtNum(taksit.total)} TL. Geçerli kartlar: ${esc(rules.TAKSIT_CARDS)}. Kesin tutarı WhatsApp’tan teyit ederiz.</p></div>` : ""}
+${taksit ? `<a class="btn taksit-btn" href="/taksit/?fiyat=${Math.round(pg.price)}">Kredi kartı taksit hesapla →</a>` : ""}
 <div class="actions">
 <a class="btn wa" href="${esc(wa)}" rel="noopener noreferrer" target="_blank">${pg.sold ? "Benzerini WhatsApp’tan Sor" : "WhatsApp’tan Sor"}</a>
 <a class="btn" href="${esc(pg.catalogHref)}">Katalogda Aç</a>
@@ -526,7 +527,7 @@ ${pg.summary ? `<h2>Ürün hakkında</h2>
 <ul class="info shop">
 <li><b>Kargo:</b> Gaziantep’teki mağazamızdan Türkiye’nin 81 iline anlaşmalı kargo ile gönderilir. Kargo ücreti bize aittir; siparişten sonra ortalama 2 günde teslim edilir.</li>
 <li><b>İade:</b> Teslimden itibaren 7 gün içinde iade; iade kargo ücreti alıcıya aittir. <a href="/iade-politikasi/">İade koşulları</a></li>
-${taksit ? `<li><b>Taksit:</b> Kredi kartına ${rules.TAKSIT_COUNT} taksit (${esc(rules.TAKSIT_CARDS)}).</li>\n` : ""}<li><b>Mağazadan teslim:</b> ${esc(biz.address)}</li>
+${taksit ? `<li><b>Taksit:</b> Kredi kartına ${rules.TAKSIT_MAX} aya kadar taksit (${esc(rules.TAKSIT_CARDS)}). <a href="/taksit/">Taksit hesapla</a></li>\n` : ""}<li><b>Mağazadan teslim:</b> ${esc(biz.address)}</li>
 </ul>
 ${others.length ? `<h2>${esc(othersTitle)}</h2>
 <ul class="more">
@@ -579,7 +580,7 @@ const SHOP_INFO = (biz) => `<h2>Alışveriş bilgileri</h2>
 <ul class="info shop">
 <li><b>Kargo:</b> Türkiye’nin 81 iline anlaşmalı kargo. Kargo ücreti bize aittir; siparişten sonra ortalama 2 günde teslim edilir.</li>
 <li><b>İade:</b> Teslimden itibaren 7 gün içinde iade; iade kargo ücreti alıcıya aittir. <a href="/iade-politikasi/">İade koşulları</a></li>
-<li><b>Taksit:</b> Yapı Kredi World, VakıfBank World, QNB ve Enpara kredi kartlarına 3 taksit.</li>
+<li><b>Taksit:</b> Yapı Kredi World, VakıfBank World, QNB ve Enpara kredi kartlarına 8 aya kadar taksit. <a href="/taksit/">Taksit hesapla</a></li>
 <li><b>Mağaza:</b> ${esc(biz.address)}</li>
 </ul>`;
 
@@ -688,7 +689,7 @@ ${same.length ? `<p class="note">Aynı olanlar: ${esc(same.join(", "))}.</p>` : 
 function renderGuidePage(g, guides, biz, token) {
   const url = `${SITE_ORIGIN}/${GUIDE_DIR}/${g.slug}/`;
   const count = g.items.length;
-  const description = fitText([g.intro.split(". ")[0] + ".", `${count} model, güncel fiyatlarla.`, "Ücretsiz kargo, 3 taksit."], DESCRIPTION_MAX);
+  const description = fitText([g.intro.split(". ")[0] + ".", `${count} model, güncel fiyatlarla.`, "Ücretsiz kargo, 8 aya kadar taksit."], DESCRIPTION_MAX);
   const title = firstFitting([`${g.title} | MİX GSM`, g.title, `${g.h1} Fiyatları | MİX GSM`, `${g.h1} | MİX GSM`, g.h1], TITLE_MAX);
   const ld = [
     { "@context": "https://schema.org", "@type": "ItemList", name: g.h1, numberOfItems: count,
@@ -753,7 +754,7 @@ function renderLlmsTxt(pages, guides, biz) {
 - Telefon / WhatsApp sipariş: ${biz.phone.display}
 - Kargo: Türkiye geneli, kargo ücreti mağazaya ait, siparişten sonra ortalama 2 günde teslim
 - İade: Teslimden itibaren 7 gün; iade kargo ücreti alıcıya ait
-- Taksit: Yapı Kredi World, VakıfBank World, QNB ve Enpara kredi kartlarına 3 taksit
+- Taksit: Yapı Kredi World, VakıfBank World, QNB ve Enpara kredi kartlarına 8 aya kadar taksit (hesaplayıcı: https://mixgsm.tr/taksit/)
 - Takas ve ikinci el telefon alım-satımı yapılmaz
 - Fiyatlar dolar kuruna göre değişebilir; sipariş öncesi WhatsApp’tan teyit edilir
 

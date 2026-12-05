@@ -54,7 +54,7 @@
      (loadCatalogFromSameOrigin aynı URL'yi kullanır). -->
 <!--hero-preload--><link rel="preload" href="photos/POCO-F9-ULTRA-2.jpg" as="image" fetchpriority="high"><!--/hero-preload-->
 <link rel="preload" href="catalog.json" as="fetch" crossorigin="anonymous">
-<script src="js/app.08387ea9a0.js" defer></script>
+<script src="js/app.8cebe56baa.js" defer></script>
 <link rel="preconnect" href="https://docs.google.com">
 <link rel="dns-prefetch" href="https://raw.githubusercontent.com">
 <title>MİX GSM | Telefon, Laptop ve Dyson · Türkiye Geneline Kargo</title>
@@ -185,7 +185,7 @@
           "name": "Kredi kartına taksit yapılıyor mu?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Evet. Tüm ürünlerde kredi kartına 3 taksit imkânı vardır. Taksit; Yapı Kredi World, VakıfBank World, QNB ve Enpara kredi kartlarında geçerlidir. Taksitli tutar nakit/havale fiyatından farklıdır; yaklaşık tutar ürün sayfasında gösterilir, kesin tutarı WhatsApp'tan teyit edebilirsiniz."
+            "text": "Evet. Tüm ürünlerde kredi kartına 8 aya kadar taksit imkânı vardır. Taksit; Yapı Kredi World, VakıfBank World, QNB ve Enpara kredi kartlarında geçerlidir. Taksitli tutar nakit/havale fiyatından farklıdır; tutarı mixgsm.tr/taksit adresindeki taksit hesaplama aracıyla öğrenebilir, kesin tutarı WhatsApp'tan teyit edebilirsiniz."
           }
         }
       ]
@@ -1793,6 +1793,52 @@ html.vt-urun::view-transition-old(root), html.vt-urun::view-transition-new(root)
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
 </style>
+<style>
+/* TAKSIT 2026-12-05: hero dugmesi, urun penceresi dugmesi, ust panel sutunu, ana sayfa bolumu */
+.home-hero-tk { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 0 22px; border-radius: 14px; font-size: 13.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #F5F5F7; border: 1px solid rgba(245,245,247,.35); background: rgba(245,245,247,.06); text-decoration: none; }
+.home-hero-tk svg.icon { transform: rotate(180deg); font-size: 15px; }
+.home-hero-tk:hover { background: rgba(245,245,247,.12); }
+.home-hero-tk:focus-visible { outline: 2px solid #F5F5F7; outline-offset: 3px; }
+div.taksit-box[id] { border: 0; padding: 0; background: none; }
+.taksit-link { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 50px; margin-top: 0; padding: 0 16px; border-radius: 12px; background: var(--text); color: var(--bg); font-size: 15px; font-weight: 700; text-decoration: none; }
+.taksit-link:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+@media (min-width: 900px) { .brand-panels { grid-template-columns: repeat(4, 1fr); } }
+.brand-panel-link { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 54px; padding: 0 16px; color: var(--text); font-size: 15px; font-weight: 600; text-decoration: none; }
+.brand-panel-link > .icon { font-size: 20px; flex: 0 0 auto; }
+.brand-panel-link > span { flex: 1 1 auto; }
+.brand-panel-link:focus-visible { outline: 2px solid var(--text); outline-offset: -3px; border-radius: var(--radius-md); }
+.brand-panel--taksit { border-color: color-mix(in srgb, var(--text) 35%, var(--line)); }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+#taksitHesapla { scroll-margin-top: 72px; }
+.tk-card { margin-top: 18px; padding: 18px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); }
+.tk-lbl { display: block; font-size: 15px; font-weight: 600; margin: 0 0 8px; }
+.tk-price { display: flex; align-items: center; border: 2px solid var(--line); border-radius: 14px; padding: 0 14px; background: var(--bg); margin-bottom: 16px; }
+.tk-price:focus-within { border-color: var(--text); }
+.tk-price span { font-size: 24px; font-weight: 700; color: var(--muted); }
+.tk-price input { flex: 1; min-width: 0; width: 100%; border: 0; outline: none; background: none; color: var(--text); font: inherit; font-size: 28px; font-weight: 800; padding: 12px 8px; }
+.tk-months { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.tk-months button { min-height: 50px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--bg); color: var(--text); font: inherit; font-size: 18px; font-weight: 700; cursor: pointer; }
+.tk-months button[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+.tk-months button:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+.tk-result { margin-top: 16px; padding: 18px; border-radius: 16px; background: linear-gradient(135deg, #0280BB 0%, #1a4678 55%, #392c61 100%); color: #fff; }
+.tk-r-lbl { font-size: 14px; color: #d8e6ff; }
+.tk-r-big { font-size: clamp(36px, 10vw, 52px); font-weight: 800; line-height: 1.1; white-space: nowrap; }
+.tk-r-row { display: flex; justify-content: space-between; gap: 12px; margin-top: 8px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,.25); font-size: 15px; }
+.tk-r-row b { white-space: nowrap; }
+.tk-table { width: 100%; border-collapse: collapse; margin-top: 14px; font-variant-numeric: tabular-nums; }
+.tk-table th, .tk-table td { padding: 10px 8px; text-align: right; white-space: nowrap; border-bottom: 1px solid var(--line); }
+.tk-table th:first-child, .tk-table td:first-child { text-align: left; }
+.tk-table th { font-size: 13px; font-weight: 500; color: var(--muted); }
+.tk-table tbody tr { cursor: pointer; }
+.tk-table tr.on td { font-weight: 700; background: color-mix(in srgb, #0280BB 16%, transparent); }
+.tk-empty { color: var(--muted); text-align: left !important; white-space: normal !important; }
+.tk-note { margin: 14px 0 0; font-size: 13.5px; line-height: 1.5; color: var(--muted); }
+.tk-actions { display: grid; gap: 10px; margin-top: 14px; }
+.tk-wa, .tk-app { display: flex; align-items: center; justify-content: center; min-height: 50px; border-radius: 14px; font-weight: 700; font-size: 15px; text-decoration: none; padding: 0 14px; text-align: center; }
+.tk-wa { background: #25D366; color: #06210f; }
+.tk-app { border: 1px solid var(--line); color: var(--text); }
+</style>
 </head>
 <body>
 <noscript><div class="noscript-note"><strong>MİX GSM</strong><p>Bu kataloğu görüntülemek için JavaScript'in etkin olması gerekiyor.</p><a href="https://wa.me/905424818255" target="_blank" rel="noopener noreferrer">WhatsApp'tan stok ve fiyat sorun</a></div></noscript>
@@ -1849,6 +1895,7 @@ html.vt-urun::view-transition-old(root), html.vt-urun::view-transition-new(root)
     <a href="#store">Mağazamız</a>
     <a href="#referanslar">Yorumlar</a>
     <a href="#sss">SSS</a>
+    <a href="taksit/">Taksit Hesapla</a>
   </div>
   <div class="nav-actions">
     <button class="theme-toggle-btn" id="themeToggleBtn" type="button" aria-label="Tema: Sistem (değiştirmek için tıklayın)" data-theme-pref="system">
@@ -1881,6 +1928,7 @@ html.vt-urun::view-transition-old(root), html.vt-urun::view-transition-new(root)
       <div class="home-hero-actions">
         <a href="#catalogEntry" class="home-hero-cta">Cihazları Keşfet <svg class="icon" aria-hidden="true"><use href="#ic-chevron"></use></svg></a>
         <a href="https://wa.me/905424818255?text=Merhaba%20M%C4%B0X%20GSM%2C%20katalog%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer" class="home-hero-wa"><svg class="icon" aria-hidden="true"><use href="#ic-chat"></use></svg> WhatsApp'tan Sor</a>
+        <a href="taksit/" class="home-hero-tk">Kredi kartına 8 taksit · Hesapla <svg class="icon" aria-hidden="true"><use href="#ic-chevron"></use></svg></a>
       </div>
     </div>
     <div class="home-hero-stage" id="heroStage">
@@ -1966,6 +2014,13 @@ html.vt-urun::view-transition-old(root), html.vt-urun::view-transition-new(root)
           <button type="button" class="brand-link" data-brand-val="MSI" aria-pressed="false">MSI</button>
         </div>
       </div>
+    </div>
+    <div class="brand-panel brand-panel--taksit">
+      <h3 class="brand-panel-h">
+        <a class="brand-panel-link" href="#taksitHesapla">
+          <svg class="icon" aria-hidden="true"><use href="#ic-tag"></use></svg><span>Taksit Hesapla</span><svg class="icon brand-panel-chev" aria-hidden="true"><use href="#ic-chevron"></use></svg>
+        </a>
+      </h3>
     </div>
   </div>
 </section>
@@ -2599,6 +2654,37 @@ html.vt-urun::view-transition-old(root), html.vt-urun::view-transition-new(root)
   </div>
 </section>
 
+<!-- TAKSIT 2026-12-05: ana sayfa taksit hesaplama bolumu (ust paneldeki "Taksit Hesapla"
+     buraya iner). Hesap js/app.*.js initHomeTaksit(); oranlar taksit/taksit.js ile AYNI olmali
+     (scripts/tests/taksit.test.js kontrol eder). -->
+<section class="home-sec tk-sec zone-light" id="taksitHesapla" aria-labelledby="taksitTitle">
+  <div class="home-wrap home-wrap--narrow">
+    <p class="home-eyebrow">Kredi Kartı</p>
+    <h2 class="home-h2" id="taksitTitle">Taksit Hesaplama</h2>
+    <p class="home-lead">Ürünün peşin fiyatını yazın, taksit sayısını seçin. Aylık ve toplam tutar hemen aşağıda.</p>
+    <div class="tk-card">
+      <label class="tk-lbl" for="tkFiyat">Peşin fiyat</label>
+      <div class="tk-price"><span aria-hidden="true">₺</span><input id="tkFiyat" inputmode="numeric" autocomplete="off" enterkeyhint="done" placeholder="Örn. 47.000"></div>
+      <div class="tk-lbl" id="tkAyLbl">Taksit sayısı</div>
+      <div class="tk-months" id="tkMonths" role="group" aria-labelledby="tkAyLbl"></div>
+      <div class="tk-result" aria-live="polite">
+        <div class="tk-r-lbl" id="tkRLbl">3 taksit · aylık</div>
+        <div class="tk-r-big" id="tkMonthly">—</div>
+        <div class="tk-r-row"><span>Toplam ödeme</span><b id="tkTotal">—</b></div>
+      </div>
+      <table class="tk-table">
+        <thead><tr><th>Taksit</th><th>Aylık</th><th>Toplam</th></tr></thead>
+        <tbody id="tkTbl"><tr><td colspan="3" class="tk-empty">Fiyatı yazınca tüm seçenekler burada görünür.</td></tr></tbody>
+      </table>
+      <p class="tk-note">Geçerli kartlar: Yapı Kredi World, VakıfBank World, QNB ve Enpara kredi kartları. Ödemeyi size göndereceğimiz QR kodla kendi banka uygulamanızdan yaparsınız. Tutarlar 100 TL'ye yuvarlanır; kesin tutarı WhatsApp'tan teyit ederiz.</p>
+      <div class="tk-actions">
+        <a class="tk-wa" id="tkWa" href="https://wa.me/905424818255" target="_blank" rel="noopener noreferrer">WhatsApp'tan bu taksiti sor</a>
+        <a class="tk-app" href="taksit/">Hesaplayıcıyı telefonuma ekle</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="home-sec faq zone-light" id="sss" aria-labelledby="faqTitle">
   <div class="home-wrap home-wrap--narrow">
     <p class="home-eyebrow">SSS</p>
@@ -2612,7 +2698,7 @@ html.vt-urun::view-transition-old(root), html.vt-urun::view-transition-new(root)
   <details class="faq-card"><summary>Mağazadan elden teslim alabilir miyim?</summary><p>Elbette. Karagöz Mahallesi, Eski Postane Sokak, No: 26/D, Şahinbey / Gaziantep adresindeki MİX GSM mağazamızdan cihazınızı inceleyerek teslim alabilirsiniz.</p></details>
   <details class="faq-card"><summary>Satış sonrası teknik destek süreçleri nasıl?</summary><p>Cihazınızın markasına ve modeline göre (özellikle Xiaomi modellerinde) teknik ve yazılımsal destek seçenekleri için WhatsApp üzerinden bize ulaşabilirsiniz. Satış sonrası da yanınızdayız.</p></details>
   <details class="faq-card"><summary>Eski cihazımı getirip takas yapabilir miyim?</summary><p>Hayır, işletmemizde ikinci el telefon alım-satımı veya takas (trade-in) işlemi yapılmamaktadır.</p></details>
-  <details class="faq-card"><summary>Kredi kartına taksit yapılıyor mu?</summary><p>Evet. Tüm ürünlerde kredi kartına 3 taksit imkânı vardır. Taksit; Yapı Kredi World, VakıfBank World, QNB ve Enpara kredi kartlarında geçerlidir. Taksitli tutar nakit/havale fiyatından farklıdır; yaklaşık tutar ürün sayfasında gösterilir, kesin tutarı WhatsApp'tan teyit edebilirsiniz.</p></details>
+  <details class="faq-card"><summary>Kredi kartına taksit yapılıyor mu?</summary><p>Evet. Tüm ürünlerde kredi kartına 8 aya kadar taksit imkânı vardır. Taksit; Yapı Kredi World, VakıfBank World, QNB ve Enpara kredi kartlarında geçerlidir. Taksitli tutar nakit/havale fiyatından farklıdır; tutarı mixgsm.tr/taksit adresindeki taksit hesaplama aracıyla öğrenebilir, kesin tutarı WhatsApp'tan teyit edebilirsiniz.</p></details>
   </div>
 </section>
 
