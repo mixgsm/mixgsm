@@ -14,14 +14,15 @@ test("gecersiz tarih hata verir", () => {
   assert.throws(() => istanbulDate("bozuk"));
 });
 
-test("sitemap sabit dort sayfayi ve verilen lastmod'u icerir, gecerli XML iskeleti", () => {
+test("sitemap sabit bes sayfayi ve verilen lastmod'u icerir, gecerli XML iskeleti", () => {
   const xml = buildSitemap("2026-09-26");
   assert.match(xml, /^<\?xml version="1\.0" encoding="UTF-8"\?>/);
   assert.match(xml, /<loc>https:\/\/mixgsm\.tr\/<\/loc>\s*<lastmod>2026-09-26<\/lastmod>/);
   assert.match(xml, /<loc>https:\/\/mixgsm\.tr\/fiyat-listesi\/<\/loc>\s*<lastmod>2026-09-26<\/lastmod>/);
   assert.match(xml, /<loc>https:\/\/mixgsm\.tr\/iade-politikasi\/<\/loc>\s*<lastmod>2026-09-26<\/lastmod>/);
   assert.match(xml, /<loc>https:\/\/mixgsm\.tr\/uygulama\/<\/loc>/);
-  assert.equal((xml.match(/<url>/g) || []).length, 4);
+  assert.match(xml, /<loc>https:\/\/mixgsm\.tr\/taksit\/<\/loc>/);
+  assert.equal((xml.match(/<url>/g) || []).length, 5);
   assert.match(xml, /<\/urlset>\n$/);
 });
 
@@ -43,7 +44,7 @@ const U = (p) => `https://mixgsm.tr${p}`;
 const datesOf = (dir) => parseSitemapDates(fs.readFileSync(path.join(dir, "sitemap.xml"), "utf8"));
 const BASE = {
   "index.html": "<h1>Ana</h1>", "fiyat-listesi/index.html": "<p>Son güncelleme: <time datetime=\"2026-11-01T10:00:00Z\">1 Kasım 2026 13:00</time></p><td>10.000 TL</td>",
-  "iade-politikasi/index.html": "<p>7 gün</p>", "uygulama/index.html": "<p>app</p>",
+  "iade-politikasi/index.html": "<p>7 gün</p>", "uygulama/index.html": "<p>app</p>", "taksit/index.html": "<p>taksit</p>",
   "urun/a-8-256/index.html": "<p>A 10.000 TL</p>", "urun/b-8-256/index.html": "<p>B 12.000 TL</p>",
   "laptop/nitro-pc-001/index.html": "<p>Nitro</p>",
 };
@@ -61,7 +62,7 @@ test("ilk calistirma: mevcut sitemap tarihleri korunur (bugune cekilmez), durum 
   assert.equal(r.updatedToday, 0);
   assert.ok([...datesOf(dir).values()].every((d) => d === "2026-11-20"));
   const state = JSON.parse(fs.readFileSync(path.join(dir, STATE_FILE), "utf8"));
-  assert.equal(Object.keys(state.urls).length, 7);
+  assert.equal(Object.keys(state.urls).length, 8);
   assert.ok(Object.values(state.urls).every((u) => /^[a-f0-9]{16}$/.test(u.hash)));
 });
 
@@ -106,7 +107,7 @@ test("yeni adres bugun tarihiyle eklenir; listeden cikan adres (satilan laptop d
   assert.ok(!d.has(U("/laptop/nitro-pc-001/")));
   const state = JSON.parse(fs.readFileSync(path.join(dir, STATE_FILE), "utf8"));
   assert.ok(!(U("/laptop/nitro-pc-001/") in state.urls));
-  assert.equal((fs.readFileSync(path.join(dir, "sitemap.xml"), "utf8").match(/<url>/g) || []).length, 7);
+  assert.equal((fs.readFileSync(path.join(dir, "sitemap.xml"), "utf8").match(/<url>/g) || []).length, 8);
 });
 
 test("computeLastmods: sayfa dosyasi gecici olarak yoksa tarih ilerlemez; gecersiz bugun hata verir", () => {
