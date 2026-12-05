@@ -1,0 +1,18 @@
+{
+  "id": "/taksit/",
+  "name": "MİX GSM Taksit Hesaplama",
+  "short_name": "MİX Taksit",
+  "description": "Kredi kartı taksit tutarını saniyede hesaplayın. MİX GSM, Türkiye geneline kargo.",
+  "lang": "tr",
+  "start_url": "/taksit/?kaynak=uygulama",
+  "scope": "/taksit/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#080808",
+  "theme_color": "#080808",
+  "icons": [
+    { "src": "/taksit/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/taksit/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/taksit/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

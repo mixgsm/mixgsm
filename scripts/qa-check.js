@@ -23,6 +23,7 @@ const HTML_PAGES = [
   { file: "fiyat-listesi/index.html", requireCanonical: true },
   { file: "iade-politikasi/index.html", requireCanonical: true },
   { file: "uygulama/index.html", requireCanonical: true },
+  { file: "taksit/index.html", requireCanonical: true },
   { file: "price-assets/index.html", requireCanonical: false },
 ];
 // Bilinen dis alan adlari; digerleri UYARI olarak raporlanir.
