@@ -2,8 +2,8 @@
  "version": 1,
  "urls": {
   "https://mixgsm.tr/": {
-   "hash": "ac731eae55aaa3cf",
-   "lastmod": "2026-11-25"
+   "hash": "cc8899d5be5fd890",
+   "lastmod": "2026-12-05"
   },
   "https://mixgsm.tr/fiyat-listesi/": {
    "hash": "a57e4e0cf43d4761",
@@ -16,6 +16,10 @@
   "https://mixgsm.tr/uygulama/": {
    "hash": "14681e896616712d",
    "lastmod": "2026-11-25"
+  },
+  "https://mixgsm.tr/taksit/": {
+   "hash": "96dc8dc53563773a",
+   "lastmod": "2026-12-05"
   },
   "https://mixgsm.tr/urun/": {
    "hash": "81fd29798af0d95e",
