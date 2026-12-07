@@ -6,7 +6,8 @@
 - Telefon / WhatsApp sipariş: 0542 481 82 55
 - Kargo: Türkiye geneli, kargo ücreti mağazaya ait, siparişten sonra ortalama 2 günde teslim
 - İade: Teslimden itibaren 7 gün; iade kargo ücreti alıcıya ait
-- Taksit: Yapı Kredi World, VakıfBank World, QNB ve Enpara kredi kartlarına 8 aya kadar taksit (hesaplayıcı: https://mixgsm.tr/taksit/)
+- Taksit: Yapı Kredi World, VakıfBank World, QNB ve Enpara kredi kartlarına en fazla 8 taksit (hesaplayıcı: https://mixgsm.tr/taksit/)
+- 9, 12, 18 veya 24 ay gibi 8 aydan uzun taksit yapılmaz
 - Takas ve ikinci el telefon alım-satımı yapılmaz
 - Fiyatlar dolar kuruna göre değişebilir; sipariş öncesi WhatsApp’tan teyit edilir
 
