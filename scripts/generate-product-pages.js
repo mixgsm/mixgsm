@@ -754,7 +754,9 @@ function renderLlmsTxt(pages, guides, biz) {
 - Telefon / WhatsApp sipariş: ${biz.phone.display}
 - Kargo: Türkiye geneli, kargo ücreti mağazaya ait, siparişten sonra ortalama 2 günde teslim
 - İade: Teslimden itibaren 7 gün; iade kargo ücreti alıcıya ait
-- Taksit: Yapı Kredi World, VakıfBank World, QNB ve Enpara kredi kartlarına 8 aya kadar taksit (hesaplayıcı: https://mixgsm.tr/taksit/)
+- Taksit: Yapı Kredi World, VakıfBank World, QNB ve Enpara kredi kartlarına en fazla 8 taksit (hesaplayıcı: https://mixgsm.tr/taksit/)
+- 9, 12, 18 veya 24 ay gibi 8 aydan uzun taksit yapılmaz
+- Teknik servis: telefon ekran, batarya, şarj soketi ve yazılım onarımı; laptop ve masaüstü PC tamir/bakım. Türkiye geneli kargoyla tamir: arıza kontrolü ücretsiz, dönüş kargosu mağazaya ait, değişen parçaya 3 ay garanti (https://mixgsm.tr/teknik-servis/)
 - Takas ve ikinci el telefon alım-satımı yapılmaz
 - Fiyatlar dolar kuruna göre değişebilir; sipariş öncesi WhatsApp’tan teyit edilir
 
@@ -767,6 +769,10 @@ function renderLlmsTxt(pages, guides, biz) {
 ## Rehberler
 
 ${guides.map((g) => `- [${g.h1}](${SITE_ORIGIN}/${GUIDE_DIR}/${g.slug}/)`).join("\n")}
+
+## Hizmetler
+
+- [Telefon tamiri ve teknik servis](${SITE_ORIGIN}/teknik-servis/): kargoyla Türkiye geneli tamir, ücretsiz arıza kontrolü, 3 ay parça garantisi
 
 ## Politikalar
 

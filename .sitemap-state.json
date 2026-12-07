@@ -2,7 +2,7 @@
  "version": 1,
  "urls": {
   "https://mixgsm.tr/": {
-   "hash": "75d28c0376a330e2",
+   "hash": "694e788807faee24",
    "lastmod": "2026-12-07"
   },
   "https://mixgsm.tr/fiyat-listesi/": {
@@ -20,6 +20,10 @@
   "https://mixgsm.tr/taksit/": {
    "hash": "96dc8dc53563773a",
    "lastmod": "2026-12-05"
+  },
+  "https://mixgsm.tr/teknik-servis/": {
+   "hash": "b2c571c364ac19d2",
+   "lastmod": "2026-12-07"
   },
   "https://mixgsm.tr/urun/": {
    "hash": "20c2e05c22b8772e",

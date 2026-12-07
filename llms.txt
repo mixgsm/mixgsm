@@ -6,7 +6,9 @@
 - Telefon / WhatsApp sipariş: 0542 481 82 55
 - Kargo: Türkiye geneli, kargo ücreti mağazaya ait, siparişten sonra ortalama 2 günde teslim
 - İade: Teslimden itibaren 7 gün; iade kargo ücreti alıcıya ait
-- Taksit: Yapı Kredi World, VakıfBank World, QNB ve Enpara kredi kartlarına 8 aya kadar taksit (hesaplayıcı: https://mixgsm.tr/taksit/)
+- Taksit: Yapı Kredi World, VakıfBank World, QNB ve Enpara kredi kartlarına en fazla 8 taksit (hesaplayıcı: https://mixgsm.tr/taksit/)
+- 9, 12, 18 veya 24 ay gibi 8 aydan uzun taksit yapılmaz
+- Teknik servis: telefon ekran, batarya, şarj soketi ve yazılım onarımı; laptop ve masaüstü PC tamir/bakım. Türkiye geneli kargoyla tamir: arıza kontrolü ücretsiz, dönüş kargosu mağazaya ait, değişen parçaya 3 ay garanti (https://mixgsm.tr/teknik-servis/)
 - Takas ve ikinci el telefon alım-satımı yapılmaz
 - Fiyatlar dolar kuruna göre değişebilir; sipariş öncesi WhatsApp’tan teyit edilir
 
@@ -28,6 +30,10 @@
 - [XIAOMI REDMI NOTE 14 PRO PLUS 5G vs XIAOMI REDMI NOTE 15 PRO PLUS 5G](https://mixgsm.tr/rehber/xiaomi-redmi-note-14-pro-plus-5g-vs-xiaomi-redmi-note-15-pro-plus-5g/)
 - [SAMSUNG S25 ULTRA vs SAMSUNG S26 ULTRA](https://mixgsm.tr/rehber/samsung-s25-ultra-vs-samsung-s26-ultra/)
 - [IPHONE 17 PRO vs IPHONE 18 PRO](https://mixgsm.tr/rehber/iphone-17-pro-vs-iphone-18-pro/)
+
+## Hizmetler
+
+- [Telefon tamiri ve teknik servis](https://mixgsm.tr/teknik-servis/): kargoyla Türkiye geneli tamir, ücretsiz arıza kontrolü, 3 ay parça garantisi
 
 ## Politikalar
 

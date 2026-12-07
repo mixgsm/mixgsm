@@ -35,6 +35,7 @@ const PAGES = [
   { loc: "https://mixgsm.tr/iade-politikasi/", changefreq: "monthly", priority: "0.3" },
   { loc: "https://mixgsm.tr/uygulama/", changefreq: "monthly", priority: "0.4" },
   { loc: "https://mixgsm.tr/taksit/", changefreq: "monthly", priority: "0.5" },
+  { loc: "https://mixgsm.tr/teknik-servis/", changefreq: "monthly", priority: "0.7" },
 ];
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
