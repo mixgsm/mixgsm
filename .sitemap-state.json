@@ -6,7 +6,7 @@
    "lastmod": "2026-12-07"
   },
   "https://mixgsm.tr/fiyat-listesi/": {
-   "hash": "4fb28e0196a35233",
+   "hash": "132aaf717b785c42",
    "lastmod": "2026-12-14"
   },
   "https://mixgsm.tr/iade-politikasi/": {
@@ -26,11 +26,11 @@
    "lastmod": "2026-12-07"
   },
   "https://mixgsm.tr/urun/": {
-   "hash": "28d6b065ef4c275f",
+   "hash": "89f7263b19a8e513",
    "lastmod": "2026-12-14"
   },
   "https://mixgsm.tr/rehber/": {
-   "hash": "3f571e832bcb0db5",
+   "hash": "034791e8f238e0c2",
    "lastmod": "2026-12-14"
   },
   "https://mixgsm.tr/rehber/20000-tl-alti-telefon/": {
@@ -46,11 +46,11 @@
    "lastmod": "2026-12-10"
   },
   "https://mixgsm.tr/rehber/oyun-laptopu/": {
-   "hash": "706e9192c9885e19",
+   "hash": "640c02314f914b8a",
    "lastmod": "2026-12-14"
   },
   "https://mixgsm.tr/rehber/ofis-ve-ogrenci-laptopu/": {
-   "hash": "fd9ee67d083b8299",
+   "hash": "0f90dd4662964fb4",
    "lastmod": "2026-12-14"
   },
   "https://mixgsm.tr/rehber/xiaomi-mi-15t-pro-vs-xiaomi-mi-17t-pro/": {
@@ -482,51 +482,115 @@
    "lastmod": "2026-12-05"
   },
   "https://mixgsm.tr/laptop/lenovo-ideapad-3-pc-043/": {
-   "hash": "6a30a3e216df1cfa",
+   "hash": "22c08f1227e01c35",
    "lastmod": "2026-12-14"
   },
   "https://mixgsm.tr/laptop/acer-v15-gaming-pc-056/": {
-   "hash": "e8e4ec5929267ec2",
+   "hash": "4885730c94dfb501",
    "lastmod": "2026-12-14"
   },
   "https://mixgsm.tr/laptop/asus-tuf-gaming-pc-067/": {
-   "hash": "7ed3e96ebb5e4627",
+   "hash": "87b9a5ef26ea6826",
    "lastmod": "2026-12-14"
   },
   "https://mixgsm.tr/laptop/acer-nitro-17-3-gaming-pc-071/": {
-   "hash": "79724508567cf1a4",
+   "hash": "44835d52ee7ca78d",
+   "lastmod": "2026-12-14"
+  },
+  "https://mixgsm.tr/laptop/monster-tulpar-t7-v20-8-pc-077/": {
+   "hash": "1f171af1291ca998",
    "lastmod": "2026-12-14"
   },
   "https://mixgsm.tr/laptop/casper-excalibur-gaming-pc-078/": {
-   "hash": "0b0eb3af4021d121",
+   "hash": "b8ee5487c567358a",
    "lastmod": "2026-12-14"
   },
   "https://mixgsm.tr/laptop/msi-thin-gf63-12ve-099xtr-pc-081/": {
-   "hash": "bb4e3c3d6564e7a4",
+   "hash": "05953b89f503caf3",
    "lastmod": "2026-12-14"
   },
   "https://mixgsm.tr/laptop/msi-cyborg-15-b13wekg-849tr-pc-085/": {
-   "hash": "f17737a82dbb80a6",
+   "hash": "e0cc4a63871ee1db",
    "lastmod": "2026-12-14"
   },
   "https://mixgsm.tr/laptop/apple-macbook-air-m2-pc-086/": {
-   "hash": "9b736fdf15f083b0",
+   "hash": "a44068471d3ae54c",
    "lastmod": "2026-12-14"
   },
   "https://mixgsm.tr/laptop/apple-macbook-neo-pc-089/": {
-   "hash": "2c6f60a7da279815",
+   "hash": "477429646435aaad",
    "lastmod": "2026-12-14"
   },
   "https://mixgsm.tr/laptop/casper-excalibur-g870-pc-093/": {
-   "hash": "e64c51eb0f290eff",
+   "hash": "1a8f48a3291276b9",
    "lastmod": "2026-12-14"
   },
   "https://mixgsm.tr/laptop/lenovo-15amn8-pc-094/": {
-   "hash": "1f869dff529f782d",
+   "hash": "1789621231b5c40c",
    "lastmod": "2026-12-14"
   },
   "https://mixgsm.tr/laptop/monster-abra-pc-095/": {
-   "hash": "71fc7db2536bbe8a",
+   "hash": "d41f955cc7ff8915",
+   "lastmod": "2026-12-14"
+  },
+  "https://mixgsm.tr/laptop/casper-excalibur-g870-gaming-pc-096/": {
+   "hash": "4eeaa9dca68a738e",
+   "lastmod": "2026-12-14"
+  },
+  "https://mixgsm.tr/laptop/acer-nitro-v15-anv15-51-pc-097/": {
+   "hash": "7b068e4650649749",
+   "lastmod": "2026-12-14"
+  },
+  "https://mixgsm.tr/laptop/msi-thin-15-b13uc-pc-098/": {
+   "hash": "f37535f0a5c04e63",
+   "lastmod": "2026-12-14"
+  },
+  "https://mixgsm.tr/laptop/msi-thin-a15-b7uc-pc-099/": {
+   "hash": "8dc90d64a2a6265c",
+   "lastmod": "2026-12-14"
+  },
+  "https://mixgsm.tr/laptop/acer-nitro-v15-anv15-51-pc-100/": {
+   "hash": "fcc50bdd48cb7276",
+   "lastmod": "2026-12-14"
+  },
+  "https://mixgsm.tr/laptop/asus-tuf-gaming-f15-fx506lh-pc-101/": {
+   "hash": "7843d132df6ac948",
+   "lastmod": "2026-12-14"
+  },
+  "https://mixgsm.tr/laptop/casper-excalibur-g770-gaming-pc-102/": {
+   "hash": "1c2c2545e594b4fd",
+   "lastmod": "2026-12-14"
+  },
+  "https://mixgsm.tr/laptop/asus-rog-strix-g17-g713ie-pc-103/": {
+   "hash": "d71fb8f14c78a820",
+   "lastmod": "2026-12-14"
+  },
+  "https://mixgsm.tr/laptop/msi-thin-gf63-12ve-pc-104/": {
+   "hash": "d817a98d8d5baba4",
+   "lastmod": "2026-12-14"
+  },
+  "https://mixgsm.tr/laptop/hp-pavilion-gaming-15-dk2-pc-105/": {
+   "hash": "b420cd7b456afde2",
+   "lastmod": "2026-12-14"
+  },
+  "https://mixgsm.tr/laptop/lenovo-ideapad-gaming-3-15ach6-pc-106/": {
+   "hash": "2a42b47d054ec6e9",
+   "lastmod": "2026-12-14"
+  },
+  "https://mixgsm.tr/laptop/acer-aspire-5-a515-56g-pc-107/": {
+   "hash": "f3fa6b1d69f35d83",
+   "lastmod": "2026-12-14"
+  },
+  "https://mixgsm.tr/laptop/hp-elitebook-845-g8-pc-108/": {
+   "hash": "4856c0b1f4566ef0",
+   "lastmod": "2026-12-14"
+  },
+  "https://mixgsm.tr/laptop/dell-vostro-15-3535-pc-109/": {
+   "hash": "0f82a48b02026413",
+   "lastmod": "2026-12-14"
+  },
+  "https://mixgsm.tr/laptop/asus-vivobook-x1502z-pc-110/": {
+   "hash": "15ee30a8e04e8eb1",
    "lastmod": "2026-12-14"
   }
  }
