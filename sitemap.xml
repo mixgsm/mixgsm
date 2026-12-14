@@ -8,7 +8,7 @@
   </url>
   <url>
     <loc>https://mixgsm.tr/fiyat-listesi/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
@@ -38,13 +38,13 @@
   </url>
   <url>
     <loc>https://mixgsm.tr/urun/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://mixgsm.tr/rehber/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -68,7 +68,7 @@
   </url>
   <url>
     <loc>https://mixgsm.tr/rehber/oyun-laptopu/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -722,7 +722,7 @@
   </url>
   <url>
     <loc>https://mixgsm.tr/laptop/dell-latitude-pc-005/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -734,19 +734,19 @@
   </url>
   <url>
     <loc>https://mixgsm.tr/laptop/acer-v15-gaming-pc-056/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://mixgsm.tr/laptop/asus-tuf-gaming-pc-067/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://mixgsm.tr/laptop/acer-nitro-17-3-gaming-pc-071/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -758,18 +758,12 @@
   </url>
   <url>
     <loc>https://mixgsm.tr/laptop/casper-excalibur-gaming-pc-078/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://mixgsm.tr/laptop/msi-thin-gf63-12ve-099xtr-pc-081/</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://mixgsm.tr/laptop/casper-excalibur-g880-1362-bea0x-c-pc-084/</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -794,7 +788,7 @@
   </url>
   <url>
     <loc>https://mixgsm.tr/laptop/casper-excalibur-g870-pc-093/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
