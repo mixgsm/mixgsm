@@ -77,13 +77,11 @@ jobs:
         continue-on-error: true
         run: node scripts/generate-catalog-laptop.js
 
-      - name: Fiyat sayfasi ve ortak besleme olustur (catalog.json -> fiyat-listesi/, feed/products.json)
-        # continue-on-error YOK: uretilemezse is akisi HATA verir; catalog.json ile fiyat sayfasi tutarsiz commit edilmez.
-        run: node scripts/generate-price-page.js
-
-      - name: Katalog, besleme ve fiyat sayfasi tutarliligini dogrula
-        run: node scripts/generate-price-page.js --verify
-
+      # SIRA ONEMLI: urun sayfalari fiyat sayfasindan ONCE uretilir. Fiyat
+      # sayfasi yalniz depoda var olan laptop sayfalarina baglanti verir ve
+      # --verify satilmis (noindex) sayfaya baglantiyi hata sayar. Satildi ->
+      # tekrar AKTIF olan bir laptopun eski noindex sayfasi once yenilenmezse
+      # dogrulama her calismada takilir (2026-12-14, PC-077).
       # Urun sayfalari (urun/<slug>/, laptop/<slug>/): Google'da urun bazinda
       # gorunurluk. Once tumu bellekte uretilir; hata olursa hicbir dosya
       # degismez ve katalog commit'i ENGELLENMEZ.
@@ -91,6 +89,13 @@ jobs:
         id: product_pages
         continue-on-error: true
         run: node scripts/generate-product-pages.js
+
+      - name: Fiyat sayfasi ve ortak besleme olustur (catalog.json -> fiyat-listesi/, feed/products.json)
+        # continue-on-error YOK: uretilemezse is akisi HATA verir; catalog.json ile fiyat sayfasi tutarsiz commit edilmez.
+        run: node scripts/generate-price-page.js
+
+      - name: Katalog, besleme ve fiyat sayfasi tutarliligini dogrula
+        run: node scripts/generate-price-page.js --verify
 
       # Acilis (hero) urun fotografi index.html'e onceden yazilir (hiz/LCP).
       # Uretilemezse site eski davranisla (JS ile) calismaya devam eder.
