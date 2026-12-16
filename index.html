@@ -1899,6 +1899,37 @@ Yalnız ezme kuralları; bu blok silinirse görünüm önceki hâline döner
 .bento-card, .bento-card--lg { background: var(--surface-2); border: 1px solid var(--line); }
 .zone-light .bento-ic { color: var(--text); }
 </style>
+<style>
+/* SPOTLIGHT 2026-12-16: Xiaomi 18 Pro / 18 Pro Max tanıtımı (Kıstas videosu + 2 afiş).
+   Statik bölüm; ürün bağlantıları mevcut "#urun/<slug>" yönlendirmesini kullanır.
+   Kaldırmak için yalnız #spot18 bölümünü ve bu stil bloğunu silmek yeterli. */
+.spot18 { padding: 36px 0 40px; }
+.spot18-head { margin-bottom: 20px; }
+.spot18-tag { display: inline-block; margin: 0 0 10px; padding: 5px 12px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 13px; font-weight: 700; }
+.spot18-title { margin: 0 0 6px; font-size: clamp(24px, 5vw, 34px); font-weight: 800; line-height: 1.15; letter-spacing: -.01em; }
+.spot18-sub { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.5; max-width: 620px; }
+.spot18-grid { display: grid; gap: 16px; grid-template-columns: 1fr 1fr; }
+.spot18-video { grid-column: 1 / -1; margin: 0; }
+.spot18-video video { display: block; width: 100%; max-width: 360px; aspect-ratio: 9 / 16; margin: 0 auto; border-radius: var(--radius-lg); background: #000; object-fit: cover; }
+.spot18-video figcaption { margin-top: 8px; text-align: center; color: var(--muted); font-size: 13px; }
+.spot18-card { display: flex; flex-direction: column; gap: 10px; margin: 0; }
+.spot18-poster { display: block; border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--line); background: var(--surface); }
+.spot18-poster img { display: block; width: 100%; height: auto; transition: transform .3s var(--ease-out); }
+@media (hover: hover) { .spot18-poster:hover img { transform: scale(1.02); } }
+.spot18-name { margin: 0; font-size: 15px; font-weight: 700; }
+.spot18-actions { display: flex; flex-direction: column; gap: 8px; }
+.spot18-actions .cta-btn { min-height: 44px; padding: 0 12px; font-size: 13px; letter-spacing: 0; text-transform: none; }
+.spot18-note { grid-column: 1 / -1; margin: 4px 0 0; color: var(--muted); font-size: 13px; text-align: center; }
+@media (min-width: 900px) {
+  .spot18 { padding: 56px 0; }
+  .spot18-grid { grid-template-columns: 1.05fr 1fr 1fr; align-items: start; }
+  .spot18-video { grid-column: auto; grid-row: 1 / span 2; }
+  .spot18-actions { flex-direction: row; }
+  .spot18-actions .cta-btn { flex: 1; }
+  .spot18-note { grid-column: 2 / -1; text-align: left; }
+}
+@media (prefers-reduced-motion: reduce) { .spot18-poster img { transition: none; } }
+</style>
 </head>
 <body>
 <noscript><div class="noscript-note"><strong>MİX GSM</strong><p>Bu kataloğu görüntülemek için JavaScript'in etkin olması gerekiyor.</p><a href="https://wa.me/905424818255" target="_blank" rel="noopener noreferrer">WhatsApp'tan stok ve fiyat sorun</a></div></noscript>
@@ -2008,6 +2039,41 @@ Yalnız ezme kuralları; bu blok silinirse görünüm önceki hâline döner
     <li><span class="home-trust-ic"><svg class="icon" aria-hidden="true"><use href="#ic-chat"></use></svg></span>WhatsApp'tan Hızlı Destek</li>
   </ul>
 </div>
+<!-- SPOTLIGHT 2026-12-16: Xiaomi 18 Pro / 18 Pro Max (sahibin afişleri + Kıstas
+     karşılaştırma videosu). Dosyalar kampanya/xiaomi-18/ klasöründe. Fiyat
+     afişin üzerindedir; güncel fiyat ürün penceresinde Sheet'ten gelir. -->
+<section class="spot18 zone-dark" id="spot18" aria-labelledby="spot18Title">
+  <div class="home-wrap">
+    <div class="spot18-head">
+      <p class="spot18-tag">Yeni Geldi · Ön Sipariş</p>
+      <h2 class="spot18-title" id="spot18Title">Xiaomi 18 Pro mu, 18 Pro Max mı?</h2>
+      <p class="spot18-sub">İki modeli kısa videoda yan yana karşılaştırdık. İzleyin, size uygun olanı seçin; kargo Türkiye'nin her yerine ücretsiz.</p>
+    </div>
+    <div class="spot18-grid">
+      <figure class="spot18-video">
+        <video src="kampanya/xiaomi-18/xiaomi-18-pro-vs-18-pro-max.mp4" poster="kampanya/xiaomi-18/xiaomi-18-pro-vs-18-pro-max.jpg" controls playsinline preload="none" aria-label="Xiaomi 18 Pro ve Xiaomi 18 Pro Max karşılaştırma videosu"></video>
+        <figcaption>Kıstas · Xiaomi 18 Pro vs 18 Pro Max</figcaption>
+      </figure>
+      <div class="spot18-card">
+        <a class="spot18-poster" href="#urun/xiaomi-mi-18-pro-12-512" aria-label="Xiaomi 18 Pro ürününü incele"><img src="kampanya/xiaomi-18/xiaomi-18-pro-afis.webp" alt="Xiaomi 18 Pro 12 GB RAM 512 GB tanıtım afişi" width="900" height="1126" loading="lazy" decoding="async"></a>
+        <p class="spot18-name">Xiaomi 18 Pro · 12/512 GB</p>
+        <div class="spot18-actions">
+          <a class="cta-btn cta-btn--primary" href="#urun/xiaomi-mi-18-pro-12-512">İncele</a>
+          <a class="cta-btn cta-btn--wa" href="https://wa.me/905424818255?text=Merhaba%20M%C4%B0X%20GSM%2C%20Xiaomi%2018%20Pro%2012/512%20GB%20i%C3%A7in%20%C3%B6n%20sipari%C5%9F%20bilgisi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#ic-chat"></use></svg> Ön Sipariş</a>
+        </div>
+      </div>
+      <div class="spot18-card">
+        <a class="spot18-poster" href="#urun/xiaomi-mi-18-pro-max-global-12-512" aria-label="Xiaomi 18 Pro Max ürününü incele"><img src="kampanya/xiaomi-18/xiaomi-18-pro-max-afis.webp" alt="Xiaomi 18 Pro Max 12 GB RAM 512 GB tanıtım afişi" width="900" height="1200" loading="lazy" decoding="async"></a>
+        <p class="spot18-name">Xiaomi 18 Pro Max · 12/512 GB</p>
+        <div class="spot18-actions">
+          <a class="cta-btn cta-btn--primary" href="#urun/xiaomi-mi-18-pro-max-global-12-512">İncele</a>
+          <a class="cta-btn cta-btn--wa" href="https://wa.me/905424818255?text=Merhaba%20M%C4%B0X%20GSM%2C%20Xiaomi%2018%20Pro%20Max%2012/512%20GB%20i%C3%A7in%20%C3%B6n%20sipari%C5%9F%20bilgisi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#ic-chat"></use></svg> Ön Sipariş</a>
+        </div>
+      </div>
+      <p class="spot18-note">Kredi kartına 8 aya varan taksit · <a href="taksit/">Taksit hesapla</a></p>
+    </div>
+  </div>
+</section>
 <!-- MARKA PANELİ: yatay kaydırmalı şerit yerine üç açılır dikey liste
      (Telefon / Kişisel Bakım / Laptop & PC). Başlık düğmesi aria-expanded ile
      duyurulur; kapalı panel görünmez ve tab sırasından çıkar. Telefon/bakım
