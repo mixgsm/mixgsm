@@ -6,8 +6,8 @@
    "lastmod": "2026-12-14"
   },
   "https://mixgsm.tr/fiyat-listesi/": {
-   "hash": "fbe08b12e3768deb",
-   "lastmod": "2026-12-15"
+   "hash": "3c8a28f8d70c72de",
+   "lastmod": "2026-12-16"
   },
   "https://mixgsm.tr/iade-politikasi/": {
    "hash": "796c7f9801104dd5",
@@ -26,12 +26,12 @@
    "lastmod": "2026-12-07"
   },
   "https://mixgsm.tr/urun/": {
-   "hash": "39711d00e318e6a0",
-   "lastmod": "2026-12-15"
+   "hash": "0c0ac7b7a577b34a",
+   "lastmod": "2026-12-16"
   },
   "https://mixgsm.tr/rehber/": {
-   "hash": "034791e8f238e0c2",
-   "lastmod": "2026-12-14"
+   "hash": "f1c4764b7064b5d6",
+   "lastmod": "2026-12-16"
   },
   "https://mixgsm.tr/rehber/20000-tl-alti-telefon/": {
    "hash": "4f6b3b79c9685dad",
@@ -42,8 +42,8 @@
    "lastmod": "2026-12-09"
   },
   "https://mixgsm.tr/rehber/ust-segment-telefon/": {
-   "hash": "d3de5ff06dc71581",
-   "lastmod": "2026-12-10"
+   "hash": "edd8adf0497e624c",
+   "lastmod": "2026-12-16"
   },
   "https://mixgsm.tr/rehber/oyun-laptopu/": {
    "hash": "640c02314f914b8a",
@@ -265,9 +265,9 @@
    "hash": "f07bfe258a10833f",
    "lastmod": "2026-12-15"
   },
-  "https://mixgsm.tr/urun/xiaomi-mi-17-ultra-global-16-512/": {
-   "hash": "5fccbf9703ca984c",
-   "lastmod": "2026-12-15"
+  "https://mixgsm.tr/urun/xiaomi-mi-18-pro-12-512/": {
+   "hash": "a1b9d82388f04961",
+   "lastmod": "2026-12-16"
   },
   "https://mixgsm.tr/urun/xiaomi-mi-17-ultra-leica-edition-16-512/": {
    "hash": "c3c2117c60e3ea08",
@@ -276,6 +276,10 @@
   "https://mixgsm.tr/urun/xiaomi-mi-17-ultra-16-1024/": {
    "hash": "ee50aa241d48aefc",
    "lastmod": "2026-12-15"
+  },
+  "https://mixgsm.tr/urun/xiaomi-mi-18-pro-max-global-12-512/": {
+   "hash": "7614fb10442f8267",
+   "lastmod": "2026-12-16"
   },
   "https://mixgsm.tr/urun/infinix-smart-10-4-128/": {
    "hash": "da6eeaac7a2d67a2",
