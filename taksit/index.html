@@ -58,6 +58,19 @@ label,.lbl{display:block;font-weight:600;font-size:15px;margin-bottom:8px}
 .btn.ghost{background:var(--surface2);color:var(--text);border:1px solid var(--line);font-weight:600;font-size:16px}
 .btn[hidden]{display:none}
 h2{font-size:19px;margin:28px 0 10px;letter-spacing:-.01em}
+.why{margin-top:14px;border-radius:20px;padding:22px 18px 18px;background:#F4F3EF;color:#111}
+.why h2{font-size:27px;line-height:1.12;letter-spacing:-.02em;font-weight:800;margin:0 0 14px}
+.why h2 em{font-style:normal;color:#C2410C;white-space:nowrap}
+.why ol{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:w}
+.why li{counter-increment:w;display:grid;grid-template-columns:32px 1fr;column-gap:12px;background:#fff;border:1px solid #DEDCD5;border-radius:14px;padding:14px}
+.why li::before{content:counter(w);grid-row:1/3;width:32px;height:32px;border-radius:50%;background:#111;color:#fff;font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center}
+.why li strong{font-size:17px;line-height:1.3}
+.why li span{font-size:15px;color:#4A4A46}
+.why-cmp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.why-cmp div{border-radius:14px;padding:14px;background:#fff;border:1px solid #DEDCD5;font-size:14px;color:#4A4A46}
+.why-cmp b{display:block;font-size:17px;line-height:1.25;color:#111;margin-top:2px}
+.why-cmp .dk{background:#111;border-color:#111;color:#DADAD6}
+.why-cmp .dk b{color:#FDBA74}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 th,td{padding:12px 10px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}
 th:first-child,td:first-child{text-align:left}
@@ -103,6 +116,19 @@ footer{margin-top:28px;color:var(--muted);font-size:14px;text-align:center}
     <div class="r-big" id="rMonthly">— <small>/ ay</small></div>
     <div class="r-row"><span>Toplam ödeme</span><b id="rTotal">—</b></div>
     <div class="r-row"><span>Peşin fiyata göre fark</span><b id="rDiff">—</b></div>
+  </section>
+
+  <section class="why" aria-labelledby="nedenFark">
+    <h2 id="nedenFark">Kredi kartına taksitte neden <em>fark var?</em></h2>
+    <ol>
+      <li><strong>Fark, bankanın maliyeti</strong><span>Taksitli satışın bankaya ödenen bir vade maliyeti var. Fiyata yansıyan fark budur.</span></li>
+      <li><strong>Taksit uzadıkça fark artar</strong><span>En düşük fark 2 taksitte, en yüksek fark 8 taksittedir.</span></li>
+      <li><strong>Farkı baştan görürsünüz</strong><span>Fiyatı yazın; aylık tutar, toplam ve fark yukarıda açıkça görünür.</span></li>
+    </ol>
+    <div class="why-cmp">
+      <div>Nakit / Havale<b>En uygun fiyat</b></div>
+      <div class="dk">Kredi kartına taksit<b>Nakit + vade farkı</b></div>
+    </div>
   </section>
 
   <a class="btn" id="waBtn" href="https://wa.me/905424818255" target="_blank" rel="noopener noreferrer">WhatsApp'tan bu taksiti sor</a>
