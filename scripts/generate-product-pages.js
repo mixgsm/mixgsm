@@ -826,6 +826,8 @@ const GOOGLE_PRODUCTS_FEED = "feed/google-urunler.tsv";
 const GOOGLE_STOCK_FEED = "feed/google-magaza-stok.tsv";
 
 const GOOGLE_CAMPAIGN_FILE = "feed/kampanya.json";
+// Google Merchant listesine hic gonderilmeyen markalar (isletme karari, 29 Aralik 2026).
+const GOOGLE_EXCLUDED_BRANDS = new Set(["DYSON"]);
 
 // Gecici kampanya fiyatlari: YALNIZ magaza stok dosyasina yazilir, site fiyati
 // degismez. Dosya yok/bozuk ya da tarih disindaysa kampanya yokmus gibi davranir.
@@ -847,6 +849,7 @@ function googleFeedFiles(pages, campaign = null) {
   const cell = (v) => clean(v).replace(/\t/g, " ");
   const tsv = (rows) => rows.map((r) => r.map(cell).join("\t")).join("\n") + "\n";
   const items = pages.filter((pg) => pg.price && pg.image && pg.stock === "IN" && !pg.sold
+    && !GOOGLE_EXCLUDED_BRANDS.has(clean(pg.brand).toUpperCase())
     && (pg.kind !== "phone" || pg.group !== "PHONE" || pg.registration === "KAYITLI"));
   const price = (pg) => `${pg.price.toFixed(2)} TRY`;
   const products = [["id", "title", "description", "link", "image_link", "availability", "price", "condition", "brand", "identifier_exists"]]

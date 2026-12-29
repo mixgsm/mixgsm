@@ -106,6 +106,7 @@ test("Google beslemesi: yalniz kayitli/fiyatli/gorselli/stoktaki urun, kayitsiz 
     { ...base, slug: "fiyatsiz", name: "x", price: null },
     { ...base, slug: "gorselsiz", name: "x", image: "" },
     { ...base, slug: "sor", name: "x", stock: "ASK" },
+    { ...base, slug: "haric", name: "Dyson", brand: "DYSON", group: "PERSONAL_CARE", registration: "-" },
     { ...base, slug: "bakim", name: "Braun", group: "PERSONAL_CARE", registration: "-" },
     { ...base, kind: "laptop", dir: "laptop", group: "LAPTOP", slug: "lp", name: "Lenovo (2. El)", registration: undefined, condition: "https://schema.org/UsedCondition" },
   ];
@@ -119,6 +120,7 @@ test("Google beslemesi: yalniz kayitli/fiyatli/gorselli/stoktaki urun, kayitsiz 
   assert.equal(prod[1][6], "9500.00 TRY");
   assert.equal(prod[3][7], "used");
   assert.deepEqual(stock[1], ["17557344197910298668", "kayitli", "9500.00 TRY", "in_stock"]);
+  assert.ok(![...gen.googleFeedFiles(built.pages).values()].some((f) => /dyson/i.test(f)));
   // gercek katalog: kayitsiz telefon beslemeye hic girmez
   const real = gen.googleFeedFiles(built.pages).get("feed/google-urunler.tsv");
   built.pages.filter((p) => p.kind === "phone" && p.group === "PHONE" && p.registration !== "KAYITLI")
