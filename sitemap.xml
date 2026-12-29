@@ -44,7 +44,7 @@
   </url>
   <url>
     <loc>https://mixgsm.tr/rehber/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -56,7 +56,7 @@
   </url>
   <url>
     <loc>https://mixgsm.tr/rehber/20000-40000-tl-arasi-telefon/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -68,13 +68,13 @@
   </url>
   <url>
     <loc>https://mixgsm.tr/rehber/oyun-laptopu/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://mixgsm.tr/rehber/ofis-ve-ogrenci-laptopu/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -632,7 +632,7 @@
   </url>
   <url>
     <loc>https://mixgsm.tr/urun/oneplus-oneplus-15-12-256/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -728,163 +728,85 @@
   </url>
   <url>
     <loc>https://mixgsm.tr/laptop/lenovo-ideapad-3-pc-043/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://mixgsm.tr/laptop/acer-v15-gaming-pc-056/</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://mixgsm.tr/laptop/asus-tuf-gaming-pc-067/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://mixgsm.tr/laptop/acer-nitro-17-3-gaming-pc-071/</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://mixgsm.tr/laptop/monster-tulpar-t7-v20-8-pc-077/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://mixgsm.tr/laptop/casper-excalibur-gaming-pc-078/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://mixgsm.tr/laptop/msi-thin-gf63-12ve-099xtr-pc-081/</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://mixgsm.tr/laptop/msi-cyborg-15-b13wekg-849tr-pc-085/</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://mixgsm.tr/laptop/apple-macbook-air-m2-pc-086/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://mixgsm.tr/laptop/apple-macbook-neo-pc-089/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://mixgsm.tr/laptop/casper-excalibur-g870-pc-093/</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://mixgsm.tr/laptop/lenovo-15amn8-pc-094/</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://mixgsm.tr/laptop/monster-abra-pc-095/</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://mixgsm.tr/laptop/casper-excalibur-g870-gaming-pc-096/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://mixgsm.tr/laptop/acer-nitro-v15-anv15-51-pc-097/</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://mixgsm.tr/laptop/msi-thin-15-b13uc-pc-098/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://mixgsm.tr/laptop/msi-thin-a15-b7uc-pc-099/</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://mixgsm.tr/laptop/acer-nitro-v15-anv15-51-pc-100/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://mixgsm.tr/laptop/asus-tuf-gaming-f15-fx506lh-pc-101/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://mixgsm.tr/laptop/casper-excalibur-g770-gaming-pc-102/</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://mixgsm.tr/laptop/asus-rog-strix-g17-g713ie-pc-103/</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://mixgsm.tr/laptop/msi-thin-gf63-12ve-pc-104/</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://mixgsm.tr/laptop/hp-pavilion-gaming-15-dk2-pc-105/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://mixgsm.tr/laptop/lenovo-ideapad-gaming-3-15ach6-pc-106/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://mixgsm.tr/laptop/acer-aspire-5-a515-56g-pc-107/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://mixgsm.tr/laptop/dell-vostro-15-3535-pc-109/</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://mixgsm.tr/laptop/asus-vivobook-x1502z-pc-110/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
