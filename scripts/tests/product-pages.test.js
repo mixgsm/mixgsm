@@ -150,6 +150,24 @@ test("Google kampanyasi: yalniz stok dosyasina girer, tarih disinda devreden cik
   assert.equal(f.get("feed/google-urunler.tsv"), gen.googleFeedFiles(pages).get("feed/google-urunler.tsv"));
 });
 
+test("telefon basligi okunakli yazilir; kampanya kutusu yalniz site:true ve tarih icinde", () => {
+  assert.equal(gen.niceName("INFINIX NOTE 60 PRO"), "Infinix Note 60 Pro");
+  assert.equal(gen.niceName("IPHONE 18 PRO MAX"), "iPhone 18 Pro Max");
+  assert.equal(gen.niceName("RED MAGIC REDMAGIC 11S PRO"), "Red Magic 11S Pro");
+  const rules = gen.loadSiteRules(root);
+  const biz = { phone: { e164: "+905424818255", display: "x", whatsapp_url: "https://wa.me/905424818255" }, address: "Adres" };
+  const pg = { ...built.pages.find((p) => p.kind === "phone" && p.group === "PHONE" && p.price && p.stock === "IN"), };
+  const kmp = (o) => ({ until: "2027-01-07", untilText: "7 Ocak\u2019a", items: new Map([[pg.slug, { id: pg.slug, fiyat: pg.price - 1000, site: true, ...o }]]) });
+  const on = gen.renderProductPage(pg, [pg], biz, rules, "", kmp({}));
+  assert.ok(on.includes('class="kmp"') && on.includes('"priceValidUntil":"2027-01-07"') && on.includes("StrikethroughPrice"));
+  assert.ok(!gen.renderProductPage(pg, [pg], biz, rules, "", kmp({ site: false })).includes('class="kmp"'));
+  assert.ok(!gen.renderProductPage(pg, [pg], biz, rules, "", null).includes("StrikethroughPrice"));
+  const h = "a<!-- kampanya-serit:basla -->\n<!-- kampanya-serit:bitir -->b";
+  const open = gen.homeStrip(h, true, "7 Ocak\u2019a");
+  assert.ok(open.includes("ny-strip"));
+  assert.equal(gen.homeStrip(open, false, ""), h);
+});
+
 // SEO denetimi (Kasim 2026): Google icin iade bilgisi, kisa aciklama/baslik,
 // ana sayfadaki kartlarin gercek urun sayfasina baglanmasi.
 test("teklifte gercek iade kosulu var (7 gun, iade kargosu alicida); baslik ve aciklama kisa", () => {

@@ -1,0 +1,157 @@
+{
+ "_aciklama": "Telefon sayfalarindaki 'Ayrintili ozellikler'. Yalniz uretici sayfasi veya en az iki guvenilir kaynakta ayni olan bilgiler yazilir; tahmin yok. Anahtar: MARKA|MODEL (Sheet'teki gibi).",
+ "INFINIX|NOTE 60 PRO": {
+  "kaynak": [
+   "gsmarena.com/infinix_note_60_pro-14499.php",
+   "gsmarena.com/infinix_note_60_pro-review-2962.php",
+   "nanoreview.net/en/phone/infinix-note-60-pro"
+  ],
+  "ozellik": [
+   [
+    "Ekran türü",
+    "AMOLED, 1208 × 2644 piksel"
+   ],
+   [
+    "Ekran yenileme hızı",
+    "144 Hz’e kadar"
+   ],
+   [
+    "Şarj",
+    "90 W kablolu, 30 W kablosuz"
+   ],
+   [
+    "Arka kamera",
+    "50 MP ana + 8 MP ultra geniş"
+   ],
+   [
+    "Ön kamera",
+    "13 MP"
+   ],
+   [
+    "Ekran koruması",
+    "Corning Gorilla Glass 7i"
+   ],
+   [
+    "Suya ve toza dayanıklılık",
+    "IP64 (su sıçramasına karşı)"
+   ],
+   [
+    "İşletim sistemi",
+    "Android 16, XOS 16"
+   ],
+   [
+    "Kalınlık / ağırlık",
+    "7,4 mm / 202 g"
+   ]
+  ]
+ },
+ "INFINIX|GT 50 PRO": {
+  "kaynak": [
+   "gsmarena.com/infinix_gt_50_pro_5g-14497.php",
+   "notebookcheck.net (GT 50 Pro)",
+   "91mobiles.com/infinix-gt-50-pro-price-in-india"
+  ],
+  "ozellik": [
+   [
+    "Ekran türü",
+    "AMOLED, 1208 × 2644 piksel"
+   ],
+   [
+    "Ekran yenileme hızı",
+    "144 Hz’e kadar"
+   ],
+   [
+    "Şarj",
+    "45 W kablolu, 30 W kablosuz"
+   ],
+   [
+    "Oyun özellikleri",
+    "Omuz tetikleri, sıvı soğutma, baypas şarj"
+   ],
+   [
+    "Arka kamera",
+    "50 MP ana + 8 MP ultra geniş"
+   ],
+   [
+    "Ön kamera",
+    "13 MP"
+   ],
+   [
+    "Ekran koruması",
+    "Corning Gorilla Glass 7i"
+   ],
+   [
+    "İşletim sistemi",
+    "Android 16"
+   ]
+  ]
+ },
+ "XIAOMI|REDMI 17C": {
+  "kaynak": [
+   "gsmarena.com/xiaomi_redmi_17c-14750.php",
+   "notebookcheck.net (Redmi 17C)",
+   "nanoreview.net/en/phone/xiaomi-redmi-17c"
+  ],
+  "ozellik": [
+   [
+    "Ekran türü",
+    "IPS LCD, 720 × 1640 piksel (HD+)"
+   ],
+   [
+    "Ekran yenileme hızı",
+    "120 Hz’e kadar"
+   ],
+   [
+    "Şarj",
+    "18 W kablolu"
+   ],
+   [
+    "Ön kamera",
+    "5 MP"
+   ],
+   [
+    "İşletim sistemi",
+    "Android 16, HyperOS 3"
+   ],
+   [
+    "Ağırlık",
+    "206 g"
+   ]
+  ]
+ },
+ "XIAOMI|REDMI NOTE 17 PRO MAX 5G": {
+  "kaynak": [
+   "mi.com/global/redmi-note-17-pro-max-5g/specs"
+  ],
+  "ozellik": [
+   [
+    "Ekran türü",
+    "AMOLED, 1280 × 2772 piksel"
+   ],
+   [
+    "Ekran yenileme hızı",
+    "120 Hz’e kadar"
+   ],
+   [
+    "Şarj",
+    "100 W kablolu, 27 W ters şarj"
+   ],
+   [
+    "Ön kamera",
+    "32 MP"
+   ],
+   [
+    "Ekran koruması",
+    "Corning Gorilla Glass Victus 2"
+   ],
+   [
+    "Suya ve toza dayanıklılık",
+    "IP66 / IP68"
+   ],
+   [
+    "Ağırlık",
+    "229,5 g"
+   ]
+  ]
+ }
+}

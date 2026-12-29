@@ -332,7 +332,26 @@ footer p{margin:0 0 8px}
 @media (min-width:860px){.wrap{padding:0 32px 72px}.product{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}.stage{min-height:420px;position:sticky;top:20px}}
 `.trim();
 
-function headCommon({ title, description, url, image, token, ld, noindex }) {
+// Yalniz kampanya kutusu/afisi olan sayfalara eklenir (digerleri degismesin).
+const STYLE_KMP = `
+.kmp{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;margin:16px 0 0;padding:12px;border:1px solid var(--accent);border-radius:16px;background:var(--surface-2)}
+.kmp>div:only-child{grid-column:1/-1}
+.kmp-img img{display:block;width:104px;height:130px;object-fit:cover;border-radius:10px}
+.kmp p{margin:0}
+.kmp-tag{font-size:13px;font-weight:600;color:var(--accent)}
+.kmp .kmp-price{margin-top:4px;font-size:24px;font-weight:700;letter-spacing:-.02em}
+.kmp-price s{font-size:16px;font-weight:500;color:var(--muted);letter-spacing:0;white-space:nowrap}
+.kmp .kmp-note{margin-top:4px;font-size:13px;line-height:1.5;color:var(--muted)}
+table.kmp-t tbody th{width:46%}
+table.kmp-t td{white-space:nowrap}
+table.kmp-t s{color:var(--muted)}
+.posters{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.posters a{display:block;text-decoration:none;font-size:14px;font-weight:600;line-height:1.35}
+.posters img{display:block;width:100%;height:auto;aspect-ratio:4/5;border-radius:14px;margin-bottom:8px}
+.posters span{display:block;font-weight:500;color:var(--muted)}
+`.trim();
+
+function headCommon({ title, description, url, image, token, ld, noindex, kmpStyle }) {
   // connect-src 'self': sayfanin kendi sitesine istek izni (sayfada kendi betigi yok; bu izin
   // tarayici/denetim araclarinin ayni siteden robots.txt okumasini engellememek icindir).
   // script-src degismez: yalniz sayac (varsa), satir ici betik YOK.
@@ -359,7 +378,7 @@ ${PAGE_MARKER}
 <link rel="icon" href="/mix-gsm-logo.jpg" type="image/jpeg">
 ${ld.map((o) => `<script type="application/ld+json">${jsonLd(o)}</script>`).join("\n")}
 <style>
-${STYLE}
+${STYLE}${kmpStyle ? "\n" + STYLE_KMP : ""}
 </style>
 </head>`;
 }
@@ -390,6 +409,40 @@ function requireBusiness(b) {
   return { phone, address: loc };
 }
 
+// ---------------------------------------------------------------- telefon sayfasi yardimcilari
+// Basliklarda okunakli yazim: "INFINIX NOTE 60 PRO" -> "Infinix Note 60 Pro".
+// Rakamli kelimeler (17T, X8, 5G) ve kisaltmalar aynen kalir.
+const NICE_WORDS = { IPHONE: "iPhone", ONEPLUS: "OnePlus", REDMAGIC: "RedMagic", POCO: "POCO", GT: "GT", XL: "XL", TB: "TB", GB: "GB" };
+function niceName(s) {
+  return clean(s).split(" ").map((w) => NICE_WORDS[w] || (/\d/.test(w) || !/^[A-Z]+$/.test(w) ? w : w[0] + w.slice(1).toLowerCase())).join(" ").replace(/^Red Magic RedMagic /, "Red Magic ");
+}
+// "12 GB / 256 GB" -> "12/256 GB" (insanlar boyle arar); digerleri oldugu gibi.
+const shortVariant = (v) => clean(v).replace(/^(\d+) GB \/ (\d+) GB$/, "$1/$2 GB");
+const variantOf = (pg) => (pg.specs.find((r) => r[0] === "RAM / Depolama") || [])[1] || "";
+const isPhonePage = (pg) => pg.kind === "phone" && pg.group === "PHONE";
+const niceFull = (pg) => clean(`${niceName(pg.base)} ${shortVariant(variantOf(pg))}`);
+
+// Elle dogrulanmis ek ozellikler (kaynaklari dosyada). Dosya yoksa bolum cikmaz.
+let phoneDetailsCache = null;
+function phoneDetails(pg) {
+  if (!phoneDetailsCache) {
+    try { phoneDetailsCache = JSON.parse(fs.readFileSync(path.join(__dirname, "data", "phone-details.json"), "utf8")); } catch (e) { phoneDetailsCache = {}; }
+  }
+  const d = phoneDetailsCache[`${pg.brand}|${pg.model}`];
+  return d && Array.isArray(d.ozellik) ? d.ozellik.filter((x) => x[0] && x[1]) : [];
+}
+
+// Sitede gosterilecek kampanya (feed/kampanya.json, site:true): normal fiyat
+// degismez, yaninda kampanya fiyati gosterilir. Tarih gecince kendiliginden kalkar.
+const CAMPAIGN_DIR = "kampanya/yilbasi";
+const CAMPAIGN_SLUG = "yilbasi-telefon-kampanyasi";
+const CAMPAIGN_URL = `/${GUIDE_DIR}/${CAMPAIGN_SLUG}/`;
+function siteCampaign(pg, campaign) {
+  const u = campaign && campaign.items.get(pg.slug);
+  if (!u || !u.site || !isPhonePage(pg) || pg.price === null || pg.stock === "OUT" || u.fiyat >= pg.price) return null;
+  return { price: u.fiyat, poster: /^[a-z0-9-]+$/.test(u.afis || "") ? `/${CAMPAIGN_DIR}/${u.afis}.webp` : "", note: clean(u.not || ""), until: campaign.until, untilText: campaign.untilText };
+}
+
 const pageUrl = (pg) => `${SITE_ORIGIN}/${pg.dir}/${pg.slug}/`;
 const pagePath = (pg) => `/${pg.dir}/${pg.slug}/`;
 
@@ -398,7 +451,9 @@ function priceText(pg) {
   return pg.price === null ? "Fiyat için sorun" : `${fmtNum(pg.price)} TL`;
 }
 
-function renderProductPage(pg, all, biz, rules, token) {
+function renderProductPage(pg, all, biz, rules, token, campaign = null) {
+  const kmp = siteCampaign(pg, campaign);
+  const phone = isPhonePage(pg);
   const url = pageUrl(pg);
   const taksit = !pg.sold && pg.stock !== "OUT" && pg.price !== null ? rules.taksitInfo(pg.price, pg.taksitPrice) : null;
   const groupTitle = pg.kind === "laptop" ? "Laptoplar" : GROUP_TITLE_TR[pg.group];
@@ -407,8 +462,10 @@ function renderProductPage(pg, all, biz, rules, token) {
   const specText = pg.specs.slice(0, 5).map((r) => `${r[0]}: ${r[1]}`).join(", ");
   // Google'da gorunen aciklama: once fiyat, sonra sigdigi kadar ozellik, en sonda
   // kargo/taksit. ~155 karakteri gecmez (kelime ortasindan kesilmez).
-  const closing = `Ücretsiz kargo${taksit ? `, ${rules.TAKSIT_MAX} aya kadar taksit` : ""}.`;
-  const lead = `${pg.name}${pg.price !== null ? ` fiyatı ${fmtNum(pg.price)} TL.` : ": güncel fiyatı WhatsApp’tan sorun."}`;
+  const closing = kmp ? "Nakit fiyat, ücretsiz kargo." : `Ücretsiz kargo${taksit ? `, ${rules.TAKSIT_MAX} aya kadar taksit` : ""}.`;
+  const lead = kmp
+    ? `${niceFull(pg)} yılbaşı fiyatı ${fmtNum(kmp.price)} TL (normal ${fmtNum(pg.price)} TL), ${kmp.untilText} kadar.`
+    : `${phone ? niceFull(pg) : pg.name}${pg.price !== null ? ` fiyatı ${fmtNum(pg.price)} TL.` : ": güncel fiyatı WhatsApp’tan sorun."}`;
   const specBits = pg.specs.filter((r) => r[0] !== "Durum").slice(0, 4).map((r) => `${r[0]}: ${r[1]}.`);
   const description = pg.sold
     ? fitText([`${pg.name} MİX GSM’de satıldı.`, "Benzer modeller için katalogdaki güncel laptoplara bakın."], DESCRIPTION_MAX)
@@ -426,6 +483,12 @@ function renderProductPage(pg, all, biz, rules, token) {
   const label = pg.titleSpecs ? clean(`${pg.base} ${pg.titleSpecs}${pg.cond ? ` (${pg.cond})` : ""}`) : pg.name;
   const title = pg.sold ? `${pg.name} (Satıldı) | MİX GSM`
     : firstFitting([
+      ...(phone && pg.price !== null ? [
+        `${niceFull(pg)} Fiyatı ve Özellikleri | MİX GSM`,
+        `${niceFull(pg)} Fiyatı, Özellikleri | MİX GSM`,
+        `${niceFull(pg)} Fiyatı | MİX GSM`,
+        `${niceFull(pg)} | MİX GSM`,
+      ] : []),
       `${label} ${pg.price !== null ? "Fiyatı" : "Fiyat ve Stok"} | MİX GSM`,
       `${label} | MİX GSM`,
       ...(pg.titleSpecs ? [label] : []),
@@ -446,7 +509,8 @@ function renderProductPage(pg, all, biz, rules, token) {
   if (pg.summary || specText || pg.note) product.description = clean([pg.summary, pg.note].filter(Boolean).join(" ") || specText).slice(0, 500);
   if (!pg.sold && pg.price !== null) {
     product.offers = {
-      "@type": "Offer", url, price: pg.price, priceCurrency: "TRY",
+      "@type": "Offer", url, price: kmp ? kmp.price : pg.price, priceCurrency: "TRY",
+      ...(kmp ? { priceValidUntil: kmp.until, priceSpecification: { "@type": "UnitPriceSpecification", priceType: "https://schema.org/StrikethroughPrice", price: pg.price, priceCurrency: "TRY" } } : {}),
       availability: STOCK_SCHEMA[pg.stock], itemCondition: pg.condition,
       seller: { "@type": "Organization", name: "MİX GSM", url: SITE_ORIGIN + "/" },
       hasMerchantReturnPolicy: RETURN_POLICY,
@@ -478,15 +542,43 @@ function renderProductPage(pg, all, biz, rules, token) {
   // Ayni markanin diger sayfalari (once ayni tur, katalog sirasi), en fazla 8.
   const sameBrand = (x) => x.brand.toLocaleUpperCase("tr") === pg.brand.toLocaleUpperCase("tr");
   const pool = all.filter((x) => x !== pg && x.kind === pg.kind && !x.sold);
-  const others = pg.kind === "laptop"
+  // Telefon: ayni modelin diger hafizalari ayri tabloda; asagida ayni markadan
+  // fiyati en yakin modeller ve baska markalardan ayni butcedeki telefonlar.
+  const siblings = phone ? all.filter((x) => isPhonePage(x) && sameBrand(x) && x.model === pg.model) : [];
+  const near = (a, b) => Math.abs((a.price || 1e9) - (pg.price || 0)) - Math.abs((b.price || 1e9) - (pg.price || 0));
+  const phonePool = phone ? pool.filter((x) => isPhonePage(x) && x.stock !== "OUT" && x.model !== pg.model) : [];
+  const similar = phone && pg.price !== null
+    ? phonePool.filter((x) => !sameBrand(x) && x.stock === "IN" && x.price !== null && Math.abs(x.price - pg.price) <= pg.price * 0.15).sort(near).slice(0, 6) : [];
+  const others = phone ? phonePool.filter(sameBrand).sort(near).slice(0, 8) : pg.kind === "laptop"
     ? pool.filter(sameBrand).concat(pool.filter((x) => !sameBrand(x))).slice(0, 8)
     : pool.filter(sameBrand).slice(0, 8);
-  const othersTitle = pg.kind === "laptop" ? "Diğer laptoplar" : `${pg.brand} — diğer modeller`;
+  const othersTitle = pg.kind === "laptop" ? "Diğer laptoplar" : phone ? `${niceName(pg.brand)}: diğer modeller` : `${pg.brand} — diğer modeller`;
 
   const stockClass = pg.stock === "IN" ? "in" : pg.stock === "OUT" ? "out" : "";
   const stockLabel = pg.sold ? "Bu model satıldı" : STOCK_LABEL_TR[pg.stock];
 
-  return `${headCommon({ title, description, url, image: pg.image, token, ld: [product, crumbs], noindex: pg.sold })}
+  const details = phone ? phoneDetails(pg) : [];
+  const kmpBox = kmp ? `<div class="kmp">
+${kmp.poster ? `<a class="kmp-img" href="${CAMPAIGN_URL}"><img src="${esc(kmp.poster)}" alt="${esc(`${niceFull(pg)} yılbaşı kampanyası afişi`)}" width="720" height="900" loading="lazy" decoding="async"></a>` : ""}
+<div>
+<p class="kmp-tag">Yılbaşı kampanyası, ${esc(kmp.untilText)} kadar</p>
+<p class="kmp-price">${esc(fmtNum(kmp.price))} TL <s>${esc(fmtNum(pg.price))} TL</s></p>
+<p class="kmp-note">Nakit fiyat, stoklarla sınırlı.${kmp.note ? ` ${esc(kmp.note)}.` : ""} <a href="${CAMPAIGN_URL}">Kampanyadaki telefonlar</a></p>
+</div>
+</div>` : "";
+  const variantTable = siblings.length > 1 ? `<h2>${esc(niceName(pg.base))} fiyatları</h2>
+<table>
+<tbody>
+${siblings.map((x) => {
+    const k = siteCampaign(x, campaign);
+    const cell = `${esc(priceText(x))}${k ? ` (kampanyada ${esc(fmtNum(k.price))} TL)` : ""}, ${esc(STOCK_LABEL_TR[x.stock].toLocaleLowerCase("tr"))}`;
+    const v = esc(shortVariant(variantOf(x)) || niceName(x.base));
+    return `<tr><th scope="row">${x === pg ? v : `<a href="${esc(pagePath(x))}">${v}</a>`}</th><td>${cell}</td></tr>`;
+  }).join("\n")}
+</tbody>
+</table>` : "";
+
+  return `${headCommon({ title, description, url, image: kmp && kmp.poster ? kmp.poster : pg.image, token, ld: [product, crumbs], noindex: pg.sold, kmpStyle: !!kmp })}
 <body>
 <div class="wrap">
 ${topBar(biz)}
@@ -503,7 +595,7 @@ ${pg.image ? `<div class="stage"><img src="${esc(pg.image)}" alt="${esc(pg.name)
 <h1>${esc(pg.name)}</h1>
 ${pg.keySpecs ? `<p class="keyspecs">${esc(pg.keySpecs)}</p>\n` : ""}<p class="price${pg.sold || pg.price === null ? " ask" : ""}">${esc(priceText(pg))}</p>
 <p class="stockline ${stockClass}">${esc(stockLabel)}</p>
-${taksit ? `<a class="btn taksit-btn" href="/taksit/?fiyat=${Math.round(pg.price)}">Kredi kartı taksit hesapla →</a>` : ""}
+${kmpBox ? kmpBox + "\n" : ""}${taksit ? `<a class="btn taksit-btn" href="/taksit/?fiyat=${Math.round(pg.price)}">Kredi kartı taksit hesapla →</a>` : ""}
 <div class="actions">
 <a class="btn wa" href="${esc(wa)}" rel="noopener noreferrer" target="_blank">${pg.sold ? "Benzerini WhatsApp’tan Sor" : "WhatsApp’tan Sor"}</a>
 <a class="btn" href="${esc(pg.catalogHref)}">Katalogda Aç</a>
@@ -520,7 +612,13 @@ ${pg.specs.length ? `<h2>Özellikler</h2>
 ${pg.specs.map((r) => `<tr><th scope="row">${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join("\n")}
 </tbody>
 </table>` : ""}
-${pg.note ? `<p class="note">${esc(pg.note)}</p>` : ""}
+${details.length ? `<h2>Ayrıntılı özellikler</h2>
+<table>
+<tbody>
+${details.map((x) => `<tr><th scope="row">${esc(x[0])}</th><td>${esc(x[1])}</td></tr>`).join("\n")}
+</tbody>
+</table>
+<p class="note">Üretici bilgileridir; satıldığı bölgeye göre küçük farklar olabilir.</p>\n` : ""}${variantTable ? variantTable + "\n" : ""}${pg.note ? `<p class="note">${esc(pg.note)}</p>` : ""}
 ${pg.summary ? `<h2>Ürün hakkında</h2>
 <p class="about">${esc(pg.summary)}</p>` : ""}
 <h2>Alışveriş bilgileri</h2>
@@ -529,12 +627,77 @@ ${pg.summary ? `<h2>Ürün hakkında</h2>
 <li><b>İade:</b> Teslimden itibaren 7 gün içinde iade; iade kargo ücreti alıcıya aittir. <a href="/iade-politikasi/">İade koşulları</a></li>
 ${taksit ? `<li><b>Taksit:</b> Kredi kartına ${rules.TAKSIT_MAX} aya kadar taksit (${esc(rules.TAKSIT_CARDS)}). <a href="/taksit/">Taksit hesapla</a></li>\n` : ""}<li><b>Mağazadan teslim:</b> ${esc(biz.address)}</li>
 </ul>
-${others.length ? `<h2>${esc(othersTitle)}</h2>
+${similar.length ? `<h2>Aynı bütçede diğer telefonlar</h2>
+<ul class="more">
+${similar.map((o) => `<li><a href="${esc(pagePath(o))}">${esc(niceFull(o))}<span>${esc(priceText(o))}</span></a></li>`).join("\n")}
+</ul>\n` : ""}${others.length ? `<h2>${esc(othersTitle)}</h2>
 <ul class="more">
 ${others.map((o) => `<li><a href="${esc(pagePath(o))}">${esc(o.name)}<span>${esc(priceText(o))}</span></a></li>`).join("\n")}
 </ul>` : ""}
 </main>
 ${footer(biz, token)}`;
+}
+
+// Yilbasi telefon kampanyasi: afisler + normal/kampanya fiyati tablosu. Kampanya
+// bitince sayfa silinmez (paylasilan baglantilar bozulmasin), "sona erdi" der ve
+// Google'dan cikar (noindex).
+function renderCampaignPage(pages, campaign, biz, token) {
+  const url = SITE_ORIGIN + CAMPAIGN_URL;
+  const list = pages.map((pg) => ({ pg, k: siteCampaign(pg, campaign) })).filter((x) => x.k).sort((a, b) => a.k.price - b.k.price);
+  const withPoster = list.filter((x) => x.k.poster);
+  const crumbs = `<ol class="crumbs"><li><a href="/">Ana sayfa</a></li><li><a href="/${PHONE_DIR}/#telefonlar">Cep Telefonları</a></li><li>Yılbaşı kampanyası</li></ol>`;
+  if (!list.length) {
+    return `${headCommon({ title: "Yılbaşı Telefon Kampanyası Sona Erdi | MİX GSM", description: "Yılbaşı telefon kampanyası sona erdi. Güncel telefon fiyatları MİX GSM fiyat listesinde.", url, image: "", token, ld: [], noindex: true })}
+<body>
+<div class="wrap">
+${topBar(biz)}
+<main>
+${crumbs}
+<h1>Yılbaşı kampanyası sona erdi</h1>
+<p class="note">Güncel fiyatlar için <a href="/fiyat-listesi/">fiyat listesine</a> bakın ya da WhatsApp’tan sorun.</p>
+</main>
+${footer(biz, token)}`;
+  }
+  const until = list[0].k.untilText;
+  const first = list[0];
+  const description = fitText([`Yılbaşı telefon fiyatları ${until} kadar:`, `${list.length} model,`, `${fmtNum(first.k.price)} TL’den başlıyor.`, "Türkiye geneline ücretsiz kargo,", "7 gün içinde iade."], DESCRIPTION_MAX);
+  const itemList = { "@context": "https://schema.org", "@type": "ItemList", name: "Yılbaşı Telefon Kampanyası", numberOfItems: list.length,
+    itemListElement: list.map((x, i) => ({ "@type": "ListItem", position: i + 1, name: niceFull(x.pg), url: pageUrl(x.pg) })) };
+  return `${headCommon({ title: "Yılbaşı Telefon Kampanyası 2027 | MİX GSM", description, url, image: withPoster.length ? withPoster[withPoster.length - 1].k.poster : "", token, ld: [itemList], kmpStyle: true })}
+<body>
+<div class="wrap">
+${topBar(biz)}
+<main>
+${crumbs}
+<h1>Yılbaşı telefon kampanyası</h1>
+<p class="note">${esc(until)} kadar, stoklarla sınırlı. Nakit fiyatlardır, kargo ücretsizdir.</p>
+<h2>Kampanya fiyatları</h2>
+<table class="cmp kmp-t">
+<thead><tr><th scope="col">Model</th><th scope="col">Normal</th><th scope="col">Kampanya</th></tr></thead>
+<tbody>
+${list.map(({ pg, k }) => `<tr><th scope="row"><a href="${esc(pagePath(pg))}">${esc(niceFull(pg))}</a>${k.note ? ` (${esc(k.note.toLocaleLowerCase("tr"))})` : ""}</th><td><s>${esc(fmtNum(pg.price))} TL</s></td><td><b>${esc(fmtNum(k.price))} TL</b></td></tr>`).join("\n")}
+</tbody>
+</table>
+${withPoster.length ? `<h2>Kampanya afişleri</h2>
+<ul class="posters">
+${withPoster.map(({ pg, k }) => `<li><a href="${esc(pagePath(pg))}"><img src="${esc(k.poster)}" alt="${esc(`${niceFull(pg)} yılbaşı kampanyası, ${fmtNum(k.price)} TL`)}" width="720" height="900" loading="lazy" decoding="async">${esc(niceFull(pg))}<span>${esc(fmtNum(k.price))} TL</span></a></li>`).join("\n")}
+</ul>` : ""}
+${SHOP_INFO(biz)}
+</main>
+${footer(biz, token)}`;
+}
+
+// Ana sayfadaki kampanya seridi: index.html'deki iki isaret arasi doldurulur/bosaltilir.
+const HOME_START = "<!-- kampanya-serit:basla -->";
+const HOME_END = "<!-- kampanya-serit:bitir -->";
+function homeStrip(html, active, untilText) {
+  const a = html.indexOf(HOME_START), b = html.indexOf(HOME_END);
+  if (a < 0 || b < a) return html;
+  const body = active ? `
+<style>.ny-strip{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 12px;margin:24px auto;width:min(100% - 32px,1120px);box-sizing:border-box;padding:16px 20px;border-radius:16px;background:#8f1d2c;color:#fff;text-decoration:none;font-size:16px;line-height:1.4;text-align:center}.ny-strip b{font-weight:700}.ny-strip:focus-visible{outline:2px solid currentColor;outline-offset:3px}</style>
+<a class="ny-strip" href="${CAMPAIGN_URL}"><b>Yılbaşı telefon kampanyası</b><span>${esc(untilText)} kadar. Fiyatlara bakın →</span></a>
+` : "\n";
+  return html.slice(0, a + HOME_START.length) + body + html.slice(b);
 }
 
 function renderIndexPage(pages, biz, token) {
@@ -804,14 +967,16 @@ function buildAll(siteRoot) {
   const { pages, rules } = pageModels(siteRoot);
   const token = readCounterToken(siteRoot);
 
+  const campaign = readCampaign(siteRoot);
   const files = new Map();                                    // goreli yol -> icerik
-  pages.forEach((pg) => files.set(`${pg.dir}/${pg.slug}/index.html`, renderProductPage(pg, pages, biz, rules, token)));
+  pages.forEach((pg) => files.set(`${pg.dir}/${pg.slug}/index.html`, renderProductPage(pg, pages, biz, rules, token, campaign)));
   files.set(`${PHONE_DIR}/index.html`, renderIndexPage(pages, biz, token));
   const guides = guideDefs(pages);
   guides.forEach((g) => files.set(`${GUIDE_DIR}/${g.slug}/index.html`, renderGuidePage(g, guides, biz, token)));
   if (guides.length) files.set(`${GUIDE_DIR}/index.html`, renderGuideIndex(guides, biz, token));
+  files.set(`${GUIDE_DIR}/${CAMPAIGN_SLUG}/index.html`, renderCampaignPage(pages, campaign, biz, token));
   const llms = renderLlmsTxt(pages, guides, biz);
-  return { pages, files, guides, llms };
+  return { pages, files, guides, llms, campaignActive: pages.some((pg) => siteCampaign(pg, campaign)) };
 }
 
 // Google Merchant Center yerel urun listelemesi (Gaziantep magazasi) icin iki TSV:
@@ -838,6 +1003,9 @@ function readCampaign(siteRoot, now = new Date()) {
     if (!(t(c.baslangic) <= now.getTime() && now.getTime() <= t(c.bitis))) return null;
     return {
       dates: `${c.baslangic}/${c.bitis}`,
+      until: String(c.bitis).slice(0, 10),
+      homeStrip: c.anaSayfaSeridi === true,
+      untilText: clean(c.bitisYazi || `${Number(String(c.bitis).slice(8, 10))}.${String(c.bitis).slice(5, 7)}.${String(c.bitis).slice(0, 4)} tarihine`),
       items: new Map(c.urunler.filter((u) => u.id && u.fiyat > 0).map((u) => [u.id, u])),
     };
   } catch (e) {
@@ -917,15 +1085,18 @@ function sync(siteRoot, files, write) {
 
 // Site haritasi icin adresler (generate-sitemap.js kullanir).
 function listPageUrls(siteRoot) {
-  const { pages, guides } = buildAll(siteRoot);
+  const { pages, guides, campaignActive } = buildAll(siteRoot);
   const guideUrls = guides.length ? [`${SITE_ORIGIN}/${GUIDE_DIR}/`].concat(guides.map((g) => `${SITE_ORIGIN}/${GUIDE_DIR}/${g.slug}/`)) : [];
-  return [`${SITE_ORIGIN}/${PHONE_DIR}/`].concat(guideUrls, pages.filter((p) => !p.sold).map(pageUrl));
+  return [`${SITE_ORIGIN}/${PHONE_DIR}/`].concat(guideUrls, campaignActive ? [SITE_ORIGIN + CAMPAIGN_URL] : [], pages.filter((p) => !p.sold).map(pageUrl));
 }
 
 function main() {
   const check = process.argv.includes("--check");
-  const { pages, files, llms } = buildAll(ROOT);              // hata olursa hicbir dosya yazilmaz
-  const { written, removed } = sync(ROOT, new Map([...files, ...googleFeedFiles(pages, readCampaign(ROOT)), ["llms.txt", llms]]), !check);
+  const { pages, files, llms, campaignActive } = buildAll(ROOT);              // hata olursa hicbir dosya yazilmaz
+  const campaign = readCampaign(ROOT);
+  const home = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+  files.set("index.html", homeStrip(home, campaignActive && campaign.homeStrip, campaign ? campaign.untilText : ""));
+  const { written, removed } = sync(ROOT, new Map([...files, ...googleFeedFiles(pages, campaign), ["llms.txt", llms]]), !check);
   if (check) {
     if (written || removed) { console.log(`::error::urun sayfalari guncel degil: ${written} degisecek, ${removed} silinecek (node scripts/generate-product-pages.js)`); process.exitCode = 1; }
     else console.log(`Urun sayfalari guncel (${pages.length} urun).`);
@@ -938,4 +1109,4 @@ if (require.main === module) {
   try { main(); } catch (err) { console.error("HATA:", err.message); process.exit(1); }
 }
 
-module.exports = { GUIDE_DIR, guideDefs, pageModels, pageUrl, buildAll, sync, existingGenerated, listPageUrls, loadSiteRules, phonePages, laptopPages, renderProductPage, googleFeedFiles, readCampaign, PAGE_MARKER, PHONE_DIR, LAPTOP_DIR };
+module.exports = { GUIDE_DIR, guideDefs, pageModels, pageUrl, buildAll, sync, existingGenerated, listPageUrls, loadSiteRules, phonePages, laptopPages, renderProductPage, googleFeedFiles, readCampaign, niceName, homeStrip, PAGE_MARKER, PHONE_DIR, LAPTOP_DIR };
