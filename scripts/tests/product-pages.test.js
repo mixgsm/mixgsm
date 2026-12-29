@@ -125,6 +125,29 @@ test("Google beslemesi: yalniz kayitli/fiyatli/gorselli/stoktaki urun, kayitsiz 
     .forEach((p) => assert.ok(!real.includes(`\n${p.slug}\t`), p.slug));
 });
 
+test("Google kampanyasi: yalniz stok dosyasina girer, tarih disinda devreden cikar", () => {
+  const os = require("os"), fs2 = require("fs"), p2 = require("path");
+  const dir = fs2.mkdtempSync(p2.join(os.tmpdir(), "kmp-"));
+  assert.equal(gen.readCampaign(dir), null);
+  fs2.mkdirSync(p2.join(dir, "feed"));
+  fs2.writeFileSync(p2.join(dir, "feed/kampanya.json"), JSON.stringify({ baslangic: "2026-12-26T00:00+0300", bitis: "2027-01-07T23:59+0300",
+    urunler: [{ id: "a", fiyat: 6000 }, { id: "b", fiyat: 9000, indirim: false }, { id: "c", fiyat: 9500 }] }));
+  assert.equal(gen.readCampaign(dir, new Date("2026-12-25T20:59:00Z")), null);
+  assert.equal(gen.readCampaign(dir, new Date("2027-01-07T21:00:00Z")), null);
+  const c = gen.readCampaign(dir, new Date("2027-01-07T20:58:00Z"));
+  const base = { kind: "phone", dir: "urun", group: "PERSONAL_CARE", brand: "D", name: "D", specs: [], note: "", image: "/a.jpg",
+    price: 9500, stock: "IN", sold: false, condition: "https://schema.org/NewCondition", registration: "-" };
+  const pages = ["a", "b", "c", "d"].map((slug) => ({ ...base, slug }));
+  const f = gen.googleFeedFiles(pages, c);
+  const s = f.get("feed/google-magaza-stok.tsv").replace(/\n$/, "").split("\n").map((l) => l.split("\t").slice(1));
+  const d = "2026-12-26T00:00+0300/2027-01-07T23:59+0300";
+  assert.ok(d.length <= 51);
+  assert.deepEqual(s, [["id", "price", "availability", "sale_price", "sale_price_effective_date"],
+    ["a", "9500.00 TRY", "in_stock", "6000.00 TRY", d], ["b", "9000.00 TRY", "in_stock", "", ""],
+    ["c", "9500.00 TRY", "in_stock", "", ""], ["d", "9500.00 TRY", "in_stock", "", ""]]);
+  assert.equal(f.get("feed/google-urunler.tsv"), gen.googleFeedFiles(pages).get("feed/google-urunler.tsv"));
+});
+
 // SEO denetimi (Kasim 2026): Google icin iade bilgisi, kisa aciklama/baslik,
 // ana sayfadaki kartlarin gercek urun sayfasina baglanmasi.
 test("teklifte gercek iade kosulu var (7 gun, iade kargosu alicida); baslik ve aciklama kisa", () => {

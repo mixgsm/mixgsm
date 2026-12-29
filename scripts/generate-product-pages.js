@@ -825,7 +825,25 @@ const GOOGLE_STORE_CODE = "17557344197910298668";
 const GOOGLE_PRODUCTS_FEED = "feed/google-urunler.tsv";
 const GOOGLE_STOCK_FEED = "feed/google-magaza-stok.tsv";
 
-function googleFeedFiles(pages) {
+const GOOGLE_CAMPAIGN_FILE = "feed/kampanya.json";
+
+// Gecici kampanya fiyatlari: YALNIZ magaza stok dosyasina yazilir, site fiyati
+// degismez. Dosya yok/bozuk ya da tarih disindaysa kampanya yokmus gibi davranir.
+function readCampaign(siteRoot, now = new Date()) {
+  try {
+    const c = JSON.parse(fs.readFileSync(path.join(siteRoot, GOOGLE_CAMPAIGN_FILE), "utf8"));
+    const t = (s) => Date.parse(String(s).replace(/([+-]\d\d)(\d\d)$/, "$1:$2"));
+    if (!(t(c.baslangic) <= now.getTime() && now.getTime() <= t(c.bitis))) return null;
+    return {
+      dates: `${c.baslangic}/${c.bitis}`,
+      items: new Map(c.urunler.filter((u) => u.id && u.fiyat > 0).map((u) => [u.id, u])),
+    };
+  } catch (e) {
+    return null;
+  }
+}
+
+function googleFeedFiles(pages, campaign = null) {
   const cell = (v) => clean(v).replace(/\t/g, " ");
   const tsv = (rows) => rows.map((r) => r.map(cell).join("\t")).join("\n") + "\n";
   const items = pages.filter((pg) => pg.price && pg.image && pg.stock === "IN" && !pg.sold
@@ -844,8 +862,15 @@ function googleFeedFiles(pages) {
       pg.brand,
       "no",
     ]));
-  const stock = [["store_code", "id", "price", "availability"]]
-    .concat(items.map((pg) => [GOOGLE_STORE_CODE, pg.slug, price(pg), "in_stock"]));
+  const stock = [["store_code", "id", "price", "availability"].concat(campaign ? ["sale_price", "sale_price_effective_date"] : [])]
+    .concat(items.map((pg) => {
+      if (!campaign) return [GOOGLE_STORE_CODE, pg.slug, price(pg), "in_stock"];
+      const u = campaign.items.get(pg.slug);
+      const row = (p, sale, dates) => [GOOGLE_STORE_CODE, pg.slug, p, "in_stock", sale, dates];
+      if (!u || u.fiyat >= pg.price) return row(price(pg), "", "");
+      const sale = `${u.fiyat.toFixed(2)} TRY`;
+      return u.indirim === false ? row(sale, "", "") : row(price(pg), sale, campaign.dates);
+    }));
   return new Map([[GOOGLE_PRODUCTS_FEED, tsv(products)], [GOOGLE_STOCK_FEED, tsv(stock)]]);
 }
 
@@ -897,7 +922,7 @@ function listPageUrls(siteRoot) {
 function main() {
   const check = process.argv.includes("--check");
   const { pages, files, llms } = buildAll(ROOT);              // hata olursa hicbir dosya yazilmaz
-  const { written, removed } = sync(ROOT, new Map([...files, ...googleFeedFiles(pages), ["llms.txt", llms]]), !check);
+  const { written, removed } = sync(ROOT, new Map([...files, ...googleFeedFiles(pages, readCampaign(ROOT)), ["llms.txt", llms]]), !check);
   if (check) {
     if (written || removed) { console.log(`::error::urun sayfalari guncel degil: ${written} degisecek, ${removed} silinecek (node scripts/generate-product-pages.js)`); process.exitCode = 1; }
     else console.log(`Urun sayfalari guncel (${pages.length} urun).`);
@@ -910,4 +935,4 @@ if (require.main === module) {
   try { main(); } catch (err) { console.error("HATA:", err.message); process.exit(1); }
 }
 
-module.exports = { GUIDE_DIR, guideDefs, pageModels, pageUrl, buildAll, sync, existingGenerated, listPageUrls, loadSiteRules, phonePages, laptopPages, renderProductPage, googleFeedFiles, PAGE_MARKER, PHONE_DIR, LAPTOP_DIR };
+module.exports = { GUIDE_DIR, guideDefs, pageModels, pageUrl, buildAll, sync, existingGenerated, listPageUrls, loadSiteRules, phonePages, laptopPages, renderProductPage, googleFeedFiles, readCampaign, PAGE_MARKER, PHONE_DIR, LAPTOP_DIR };
