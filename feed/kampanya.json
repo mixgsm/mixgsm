@@ -3,7 +3,7 @@
   "baslangic": "2026-12-26T00:00+0300",
   "bitis": "2027-01-07T23:59+0300",
   "bitisYazi": "7 Ocak’a",
-  "anaSayfaSeridi": false,
+  "anaSayfaSeridi": true,
   "urunler": [
     {"id": "xiaomi-mi-18-pro-max-global-12-512", "fiyat": 78500, "site": true, "afis": "xiaomi-18-pro-max"},
     {"id": "xiaomi-mi-18-pro-12-512", "fiyat": 72000, "site": true, "afis": "xiaomi-18-pro"},
