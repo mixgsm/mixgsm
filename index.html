@@ -1916,6 +1916,7 @@ Yalnız ezme kuralları; bu blok silinirse görünüm önceki hâline döner
 .spot18-poster { display: block; border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--line); background: var(--surface); }
 .spot18-poster img { display: block; width: 100%; height: auto; transition: transform .3s var(--ease-out); }
 @media (hover: hover) { .spot18-poster:hover img { transform: scale(1.02); } }
+.spot18-poster img[data-foto] { aspect-ratio: 4 / 5; object-fit: contain; background: #fff; }
 .spot18-name { margin: 0; font-size: 15px; font-weight: 700; }
 .spot18-actions { display: flex; flex-direction: column; gap: 8px; }
 .spot18-actions .cta-btn { min-height: 44px; padding: 0 12px; font-size: 13px; letter-spacing: 0; text-transform: none; }
@@ -2043,13 +2044,13 @@ Yalnız ezme kuralları; bu blok silinirse görünüm önceki hâline döner
 <style>.ny-strip{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 12px;margin:24px auto;width:min(100% - 32px,1120px);box-sizing:border-box;padding:16px 20px;border-radius:16px;background:#8f1d2c;color:#fff;text-decoration:none;font-size:16px;line-height:1.4;text-align:center}.ny-strip b{font-weight:700}.ny-strip:focus-visible{outline:2px solid currentColor;outline-offset:3px}</style>
 <a class="ny-strip" href="/rehber/yilbasi-telefon-kampanyasi/"><b>Yılbaşı telefon kampanyası</b><span>7 Ocak’a kadar. Fiyatlara bakın →</span></a>
 <!-- kampanya-serit:bitir -->
-<!-- SPOTLIGHT 2026-12-16: Xiaomi 18 Pro / 18 Pro Max (sahibin afişleri + Kıstas
-     karşılaştırma videosu). Dosyalar kampanya/xiaomi-18/ klasöründe. Fiyat
-     afişin üzerindedir; güncel fiyat ürün penceresinde Sheet'ten gelir. -->
+<!-- SPOTLIGHT 2026-12-16: Xiaomi 18 Pro / 18 Pro Max (Kıstas karşılaştırma videosu
+     + iki görsel). Görseller generate-product-pages.js tarafından yenilenir:
+     kampanya sürerken kampanya afişi, bitince ürün fotoğrafı (29 Aralık 2026). -->
 <section class="spot18 zone-dark" id="spot18" aria-labelledby="spot18Title">
   <div class="home-wrap">
     <div class="spot18-head">
-      <p class="spot18-tag">Yeni Geldi · Ön Sipariş</p>
+      <p class="spot18-tag">Yeni Geldi</p>
       <h2 class="spot18-title" id="spot18Title">Xiaomi 18 Pro mu, 18 Pro Max mı?</h2>
       <p class="spot18-sub">İki modeli kısa videoda yan yana karşılaştırdık. İzleyin, size uygun olanı seçin; kargo Türkiye'nin her yerine ücretsiz.</p>
     </div>
@@ -2059,19 +2060,19 @@ Yalnız ezme kuralları; bu blok silinirse görünüm önceki hâline döner
         <figcaption>Kıstas · Xiaomi 18 Pro vs 18 Pro Max</figcaption>
       </figure>
       <div class="spot18-card">
-        <a class="spot18-poster" href="#urun/xiaomi-mi-18-pro-12-512" aria-label="Xiaomi 18 Pro ürününü incele"><img src="kampanya/xiaomi-18/xiaomi-18-pro-afis.webp" alt="Xiaomi 18 Pro 12 GB RAM 512 GB tanıtım afişi" width="900" height="1126" loading="lazy" decoding="async"></a>
+        <a class="spot18-poster" href="#urun/xiaomi-mi-18-pro-12-512" aria-label="Xiaomi 18 Pro ürününü incele"><img src="kampanya/yilbasi/xiaomi-18-pro.webp" alt="Xiaomi Mi 18 Pro 12/512 GB yılbaşı kampanyası, 72.000 TL" width="720" height="900" loading="lazy" decoding="async"></a>
         <p class="spot18-name">Xiaomi 18 Pro · 12/512 GB</p>
         <div class="spot18-actions">
           <a class="cta-btn cta-btn--primary" href="#urun/xiaomi-mi-18-pro-12-512">İncele</a>
-          <a class="cta-btn cta-btn--wa" href="https://wa.me/905424818255?text=Merhaba%20M%C4%B0X%20GSM%2C%20Xiaomi%2018%20Pro%2012/512%20GB%20i%C3%A7in%20%C3%B6n%20sipari%C5%9F%20bilgisi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#ic-chat"></use></svg> Ön Sipariş</a>
+          <a class="cta-btn cta-btn--wa" href="https://wa.me/905424818255?text=Merhaba%20M%C4%B0X%20GSM%2C%20Xiaomi%2018%20Pro%2012/512%20GB%20i%C3%A7in%20fiyat%20ve%20stok%20bilgisi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#ic-chat"></use></svg> WhatsApp'tan Sor</a>
         </div>
       </div>
       <div class="spot18-card">
-        <a class="spot18-poster" href="#urun/xiaomi-mi-18-pro-max-global-12-512" aria-label="Xiaomi 18 Pro Max ürününü incele"><img src="kampanya/xiaomi-18/xiaomi-18-pro-max-afis.webp" alt="Xiaomi 18 Pro Max 12 GB RAM 512 GB tanıtım afişi" width="900" height="1200" loading="lazy" decoding="async"></a>
+        <a class="spot18-poster" href="#urun/xiaomi-mi-18-pro-max-global-12-512" aria-label="Xiaomi 18 Pro Max ürününü incele"><img src="kampanya/yilbasi/xiaomi-18-pro-max.webp" alt="Xiaomi Mi 18 Pro Max Global 12/512 GB yılbaşı kampanyası, 78.500 TL" width="720" height="900" loading="lazy" decoding="async"></a>
         <p class="spot18-name">Xiaomi 18 Pro Max · 12/512 GB</p>
         <div class="spot18-actions">
           <a class="cta-btn cta-btn--primary" href="#urun/xiaomi-mi-18-pro-max-global-12-512">İncele</a>
-          <a class="cta-btn cta-btn--wa" href="https://wa.me/905424818255?text=Merhaba%20M%C4%B0X%20GSM%2C%20Xiaomi%2018%20Pro%20Max%2012/512%20GB%20i%C3%A7in%20%C3%B6n%20sipari%C5%9F%20bilgisi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#ic-chat"></use></svg> Ön Sipariş</a>
+          <a class="cta-btn cta-btn--wa" href="https://wa.me/905424818255?text=Merhaba%20M%C4%B0X%20GSM%2C%20Xiaomi%2018%20Pro%20Max%2012/512%20GB%20i%C3%A7in%20fiyat%20ve%20stok%20bilgisi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#ic-chat"></use></svg> WhatsApp'tan Sor</a>
         </div>
       </div>
       <p class="spot18-note">Kredi kartına 8 aya varan taksit · <a href="taksit/">Taksit hesapla</a></p>

@@ -700,6 +700,19 @@ function homeStrip(html, active, untilText) {
   return html.slice(0, a + HOME_START.length) + body + html.slice(b);
 }
 
+// Ana sayfadaki Xiaomi 18 bolumunun gorselleri: kampanya surerken kampanya afisi,
+// bitince urunun kendi fotografi. Urun ya da gorsel yoksa mevcut gorsel kalir.
+function homeSpot(html, pages, campaign) {
+  return html.replace(/(<a class="spot18-poster" href="#urun\/([a-z0-9-]+)"[^>]*>)<img [^>]*>(<\/a>)/g, (all, open, slug, close) => {
+    const pg = pages.find((x) => x.slug === slug);
+    if (!pg) return all;
+    const k = siteCampaign(pg, campaign);
+    if (k && k.poster) return `${open}<img src="${esc(k.poster.slice(1))}" alt="${esc(`${niceFull(pg)} yılbaşı kampanyası, ${fmtNum(k.price)} TL`)}" width="720" height="900" loading="lazy" decoding="async">${close}`;
+    if (!pg.image) return all;
+    return `${open}<img src="${esc(pg.image.slice(1))}" alt="${esc(niceFull(pg))}" data-foto width="720" height="900" loading="lazy" decoding="async">${close}`;
+  });
+}
+
 function renderIndexPage(pages, biz, token) {
   const url = `${SITE_ORIGIN}/${PHONE_DIR}/`;
   const sections = [
@@ -1095,7 +1108,7 @@ function main() {
   const { pages, files, llms, campaignActive } = buildAll(ROOT);              // hata olursa hicbir dosya yazilmaz
   const campaign = readCampaign(ROOT);
   const home = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
-  files.set("index.html", homeStrip(home, campaignActive && campaign.homeStrip, campaign ? campaign.untilText : ""));
+  files.set("index.html", homeSpot(homeStrip(home, campaignActive && campaign.homeStrip, campaign ? campaign.untilText : ""), pages, campaign));
   const { written, removed } = sync(ROOT, new Map([...files, ...googleFeedFiles(pages, campaign), ["llms.txt", llms]]), !check);
   if (check) {
     if (written || removed) { console.log(`::error::urun sayfalari guncel degil: ${written} degisecek, ${removed} silinecek (node scripts/generate-product-pages.js)`); process.exitCode = 1; }
@@ -1109,4 +1122,4 @@ if (require.main === module) {
   try { main(); } catch (err) { console.error("HATA:", err.message); process.exit(1); }
 }
 
-module.exports = { GUIDE_DIR, guideDefs, pageModels, pageUrl, buildAll, sync, existingGenerated, listPageUrls, loadSiteRules, phonePages, laptopPages, renderProductPage, googleFeedFiles, readCampaign, niceName, homeStrip, PAGE_MARKER, PHONE_DIR, LAPTOP_DIR };
+module.exports = { GUIDE_DIR, guideDefs, pageModels, pageUrl, buildAll, sync, existingGenerated, listPageUrls, loadSiteRules, phonePages, laptopPages, renderProductPage, googleFeedFiles, readCampaign, niceName, homeStrip, homeSpot, PAGE_MARKER, PHONE_DIR, LAPTOP_DIR };

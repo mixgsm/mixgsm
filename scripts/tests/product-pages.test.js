@@ -166,6 +166,11 @@ test("telefon basligi okunakli yazilir; kampanya kutusu yalniz site:true ve tari
   const open = gen.homeStrip(h, true, "7 Ocak\u2019a");
   assert.ok(open.includes("ny-strip"));
   assert.equal(gen.homeStrip(open, false, ""), h);
+  const spot = `<a class="spot18-poster" href="#urun/${pg.slug}" aria-label="x"><img src="eski.webp" alt="x"></a>`;
+  const withPoster = gen.homeSpot(spot, [pg], kmp({ afis: "ornek" }));
+  assert.ok(withPoster.includes('src="kampanya/yilbasi/ornek.webp"') && !withPoster.includes("eski.webp"));
+  const after = gen.homeSpot(withPoster, [pg], null);
+  assert.ok(after.includes(`src="${pg.image.slice(1)}"`) && after.includes("data-foto"));
 });
 
 // SEO denetimi (Kasim 2026): Google icin iade bilgisi, kisa aciklama/baslik,
