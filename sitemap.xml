@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://mixgsm.tr/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
@@ -26,7 +26,7 @@
   </url>
   <url>
     <loc>https://mixgsm.tr/taksit/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -44,67 +44,85 @@
   </url>
   <url>
     <loc>https://mixgsm.tr/rehber/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://mixgsm.tr/rehber/20000-tl-alti-telefon/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://mixgsm.tr/rehber/20000-40000-tl-arasi-telefon/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://mixgsm.tr/rehber/ust-segment-telefon/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://mixgsm.tr/rehber/oyun-laptopu/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://mixgsm.tr/rehber/ofis-ve-ogrenci-laptopu/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://mixgsm.tr/rehber/xiaomi-mi-15t-pro-vs-xiaomi-mi-17t-pro/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://mixgsm.tr/rehber/xiaomi-mi-17t-vs-xiaomi-mi-17t-pro/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://mixgsm.tr/rehber/xiaomi-redmi-note-14-pro-plus-5g-vs-xiaomi-redmi-note-15-pro-plus-5g/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://mixgsm.tr/rehber/samsung-s25-ultra-vs-samsung-s26-ultra/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://mixgsm.tr/rehber/iphone-17-pro-vs-iphone-18-pro/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mixgsm.tr/rehber/xiaomi-mi-17-pro-max-vs-xiaomi-mi-18-pro-max-global/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mixgsm.tr/rehber/xiaomi-mi-18-pro-vs-xiaomi-mi-18-pro-max-global/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mixgsm.tr/rehber/iphone-17-pro-max-vs-xiaomi-mi-17-pro-max/</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -422,7 +440,7 @@
   </url>
   <url>
     <loc>https://mixgsm.tr/urun/xiaomi-mi-18-pro-max-global-12-512/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>

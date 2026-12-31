@@ -2,8 +2,8 @@
  "version": 1,
  "urls": {
   "https://mixgsm.tr/": {
-   "hash": "c17fbe15b2ed0b3e",
-   "lastmod": "2026-12-29"
+   "hash": "af7ce6708057f5f5",
+   "lastmod": "2026-12-31"
   },
   "https://mixgsm.tr/fiyat-listesi/": {
    "hash": "4ac8c421595f5955",
@@ -18,8 +18,8 @@
    "lastmod": "2026-11-25"
   },
   "https://mixgsm.tr/taksit/": {
-   "hash": "a6482cf64e27f269",
-   "lastmod": "2026-12-26"
+   "hash": "330c14e82d181cd9",
+   "lastmod": "2026-12-31"
   },
   "https://mixgsm.tr/teknik-servis/": {
    "hash": "b2c571c364ac19d2",
@@ -30,48 +30,60 @@
    "lastmod": "2026-12-29"
   },
   "https://mixgsm.tr/rehber/": {
-   "hash": "fec2a552b8029504",
-   "lastmod": "2026-12-29"
+   "hash": "47d5ee9c482eac80",
+   "lastmod": "2026-12-31"
   },
   "https://mixgsm.tr/rehber/20000-tl-alti-telefon/": {
-   "hash": "4f6b3b79c9685dad",
-   "lastmod": "2026-12-15"
+   "hash": "9583a28d46aaa8e7",
+   "lastmod": "2026-12-31"
   },
   "https://mixgsm.tr/rehber/20000-40000-tl-arasi-telefon/": {
-   "hash": "1d9cf326fb728d7e",
-   "lastmod": "2026-12-29"
+   "hash": "93dfcb553fecfdbf",
+   "lastmod": "2026-12-31"
   },
   "https://mixgsm.tr/rehber/ust-segment-telefon/": {
-   "hash": "c4693f408f7b4976",
-   "lastmod": "2026-12-29"
+   "hash": "f45c9efa01b7ed25",
+   "lastmod": "2026-12-31"
   },
   "https://mixgsm.tr/rehber/oyun-laptopu/": {
-   "hash": "d5add58d96eb3cd1",
-   "lastmod": "2026-12-29"
+   "hash": "c4e48f739bb74f2f",
+   "lastmod": "2026-12-31"
   },
   "https://mixgsm.tr/rehber/ofis-ve-ogrenci-laptopu/": {
-   "hash": "77300959d229a0ff",
-   "lastmod": "2026-12-29"
+   "hash": "8079e7546b582d2d",
+   "lastmod": "2026-12-31"
   },
   "https://mixgsm.tr/rehber/xiaomi-mi-15t-pro-vs-xiaomi-mi-17t-pro/": {
-   "hash": "c3fea019854e6abf",
-   "lastmod": "2026-12-29"
+   "hash": "e2372c2faff5b3d0",
+   "lastmod": "2026-12-31"
   },
   "https://mixgsm.tr/rehber/xiaomi-mi-17t-vs-xiaomi-mi-17t-pro/": {
-   "hash": "4a794b035befe60e",
-   "lastmod": "2026-12-29"
+   "hash": "d9e27d11541022a8",
+   "lastmod": "2026-12-31"
   },
   "https://mixgsm.tr/rehber/xiaomi-redmi-note-14-pro-plus-5g-vs-xiaomi-redmi-note-15-pro-plus-5g/": {
-   "hash": "c4034782e06eda8e",
-   "lastmod": "2026-12-05"
+   "hash": "e3f937d55358e290",
+   "lastmod": "2026-12-31"
   },
   "https://mixgsm.tr/rehber/samsung-s25-ultra-vs-samsung-s26-ultra/": {
-   "hash": "46249b3f859da93a",
-   "lastmod": "2026-12-29"
+   "hash": "2c1a91f5583512ca",
+   "lastmod": "2026-12-31"
   },
   "https://mixgsm.tr/rehber/iphone-17-pro-vs-iphone-18-pro/": {
-   "hash": "8a73ca8e77a8d91f",
-   "lastmod": "2026-12-05"
+   "hash": "b06aeea5b1e6863b",
+   "lastmod": "2026-12-31"
+  },
+  "https://mixgsm.tr/rehber/xiaomi-mi-17-pro-max-vs-xiaomi-mi-18-pro-max-global/": {
+   "hash": "36cd8f12ffed96c1",
+   "lastmod": "2026-12-31"
+  },
+  "https://mixgsm.tr/rehber/xiaomi-mi-18-pro-vs-xiaomi-mi-18-pro-max-global/": {
+   "hash": "26fead2ad9f1eb77",
+   "lastmod": "2026-12-31"
+  },
+  "https://mixgsm.tr/rehber/iphone-17-pro-max-vs-xiaomi-mi-17-pro-max/": {
+   "hash": "8489dcb7d934f9f3",
+   "lastmod": "2026-12-31"
   },
   "https://mixgsm.tr/rehber/yilbasi-telefon-kampanyasi/": {
    "hash": "43e7b1d89c68a2c4",
@@ -282,8 +294,8 @@
    "lastmod": "2026-12-29"
   },
   "https://mixgsm.tr/urun/xiaomi-mi-18-pro-max-global-12-512/": {
-   "hash": "2faebaac9f42ea98",
-   "lastmod": "2026-12-29"
+   "hash": "bbed660228d4fd5a",
+   "lastmod": "2026-12-31"
   },
   "https://mixgsm.tr/urun/infinix-smart-10-4-128/": {
    "hash": "12c6f4e6a0494c37",

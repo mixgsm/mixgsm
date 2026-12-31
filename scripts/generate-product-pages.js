@@ -821,6 +821,10 @@ function guideDefs(pages) {
     ["REDMI NOTE 14 PRO PLUS 5G", "REDMI NOTE 15 PRO PLUS 5G"],
     ["S25 ULTRA", "S26 ULTRA"],
     ["IPHONE 17 PRO", "IPHONE 18 PRO"],
+    // Instagram'da en cok izlenen kiyaslar (31.12.2026 Metricool): ayni eslesmeler sitede de olsun.
+    ["MI 17 PRO MAX", "MI 18 PRO MAX GLOBAL"],
+    ["MI 18 PRO", "MI 18 PRO MAX GLOBAL"],
+    ["IPHONE 17 PRO MAX", "MI 17 PRO MAX"],
   ];
   const all = pages.filter((p) => p.kind === "phone" && p.group === "PHONE");
   PAIRS.forEach(([a, b]) => {
