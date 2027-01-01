@@ -41,7 +41,7 @@ function loadSiteImageMatcher(siteRoot) {
     throw new Error("site kodunda gorsel eslestirme bolumu bulunamadi (" + MATCHER_START + " ... " + MATCHER_END + ")");
   }
   const source = html.slice(start, end) +
-    "\n;({ imageCandidatesForProduct, withPhotoVariantIndex, staticFiles: GITHUB_PHOTO_FILES, setExtra: (f) => { EXTRA_PHOTO_FILES = f; } })";
+    "\n;({ imageCandidatesForProduct, withPhotoVariantIndex, staticFiles: GITHUB_PHOTO_FILES, setExtra: (f) => { EXTRA_PHOTO_FILES = f; }, setHideWatermarked: (v) => { HIDE_WATERMARKED_PHOTOS = !!v; imageCandidatesCache = new Map(); } })";
   const api = vm.runInNewContext(source, {}, { filename: "js/app.js#image-matcher" });
   const staticFiles = Array.from(api.staticFiles);
   const staticLower = new Set(staticFiles.map((f) => f.toLowerCase()));
@@ -53,7 +53,7 @@ function loadSiteImageMatcher(siteRoot) {
     return Array.from(api.imageCandidatesForProduct(product));
   }
   const withPhotoVariantIndex = (list) => Array.from(api.withPhotoVariantIndex(list));
-  return { candidates, withPhotoVariantIndex, staticFiles };
+  return { candidates, withPhotoVariantIndex, staticFiles, setHideWatermarked: api.setHideWatermarked };
 }
 
 function fileFromUrl(url, base) {

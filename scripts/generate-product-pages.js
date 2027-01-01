@@ -44,6 +44,7 @@ const GUIDE_DIR = "rehber";
 const PAGE_MARKER = "<!-- mixgsm:urun-sayfasi -->";
 const PHONE_PHOTO_BASE = "https://raw.githubusercontent.com/mixgsm/mixgsm/main/photos/";
 const LAPTOP_PHOTO_BASE = "https://raw.githubusercontent.com/mixgsm/mixgsm/main/laptop-photos/images/";
+const CLEAN_PHOTOS_FROM = Date.parse("2027-01-13T00:00:00+03:00");
 const SLUG_OK = /^[a-z0-9-]{1,200}$/;
 const STOCK_LABEL_TR = { IN: "Stokta", ASK: "Stok durumunu sorun", OUT: "Tükendi" };
 const STOCK_SCHEMA = { IN: "https://schema.org/InStock", ASK: "https://schema.org/LimitedAvailability", OUT: "https://schema.org/OutOfStock" };
@@ -971,6 +972,9 @@ function pageModels(siteRoot) {
   try { laptopCatalog = read("catalog-laptop.json"); } catch (e) { laptopCatalog = null; }   // laptop verisi yoksa yalniz telefon
   const rules = loadSiteRules(siteRoot);
   const matcher = loadSiteImageMatcher(siteRoot);
+  // Urun sayfalari 29 Aralik duzenlemesinin 12 Ocak olcumu bitene kadar eski
+  // fotografla kalir; bu tarihten sonraki ilk uretimde damgasiza gecer.
+  matcher.setHideWatermarked(Date.now() >= CLEAN_PHOTOS_FROM);
   const listDir = (rel) => (fs.existsSync(path.join(siteRoot, rel)) ? fs.readdirSync(path.join(siteRoot, rel)) : []);
   const pages = phonePages(catalog, rules, matcher, listDir("photos"))
     .concat(laptopPages(laptopCatalog, rules, listDir(path.join("laptop-photos", "images")), readLaptopStage(siteRoot)));

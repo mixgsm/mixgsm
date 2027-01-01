@@ -7,6 +7,10 @@ const path = require("path");
 const { loadSiteImageMatcher, checkPhoneImages, checkLaptopImages } = require("../check-images");
 
 const matcher = loadSiteImageMatcher(path.join(__dirname, "..", ".."));
+// Eslestirme ve galeri kurallari, damgali fotograf filtresinden BAGIMSIZ test
+// edilir (ornek dosya adlarinin bir kismi damgali listesinde). Filtrenin kendi
+// testleri dosyanin sonunda.
+matcher.setHideWatermarked(false);
 const phone = (b, m, over) => ({ b, m, s: "", p: 1000, stock: "IN", img: "", ...over });
 
 test("site kodundaki (js/app.<hash>.js) gercek eslestirme mantigi yuklenir", () => {
@@ -166,4 +170,26 @@ test("galeri: depodaki birebir kopya fotograflar (m_ onekli vb.) galeriye alinma
   const repo = ["APPLE-IPHONE-17.jpg", "m_apple-iphone-17-2.jpg", "MI-17.jpg", "xiaomi-17-2.jpg", "xiaomi-17-3.jpg"];
   assert.deepEqual(files(matcher.candidates(phone("IPHONE", "IPHONE 17"), repo)), ["APPLE-IPHONE-17.jpg"]);
   assert.deepEqual(files(matcher.candidates(phone("XIAOMI", "MI 17"), repo)).filter((f) => !/webp$/.test(f)), ["MI-17.jpg", "xiaomi-17-3.jpg"]);
+});
+
+// --- Damgali fotograflar (ustunde baska sitenin yazisi olanlar) ---
+test("damga: modelin damgasiz fotografi varsa damgali gosterilmez, baska model karismaz", () => {
+  const clean = loadSiteImageMatcher(path.join(__dirname, "..", ".."));
+  const repo = ["MI-17T-PRO.jpg", "xiaomi-17t-pro-2.jpg", "xiaomi-17t-pro-6.webp", "xiaomi-17t-pro-7.webp", "MI-17T.jpg", "xiaomi-17t-6.webp"];
+  assert.deepEqual(files(clean.candidates(phone("XIAOMI", "MI 17T PRO"), repo)), ["xiaomi-17t-pro-7.webp", "xiaomi-17t-pro-6.webp"]);
+  assert.deepEqual(files(clean.candidates(phone("XIAOMI", "MI 17T"), repo)), ["xiaomi-17t-6.webp"]);
+});
+
+test("damga: damgasiz fotograf yoksa urun gorselsiz kalmaz", () => {
+  const clean = loadSiteImageMatcher(path.join(__dirname, "..", ".."));
+  const got = files(clean.candidates(phone("XIAOMI", "POCO F9 PRO"), ["POCO-F9-PRO.jpg", "POCO-F9-ULTRA-2.jpg"]));
+  assert.deepEqual(got, ["POCO-F9-PRO.jpg"]);
+});
+
+test("damga: filtre kapatilinca eski secim aynen gelir (urun sayfalari gecis tarihine kadar)", () => {
+  const m = loadSiteImageMatcher(path.join(__dirname, "..", ".."));
+  const repo = ["ONEPLUS-15.jpg", "ONEPLUS-15.webp"];
+  assert.equal(files(m.candidates(phone("ONEPLUS", "ONEPLUS 15"), repo))[0], "ONEPLUS-15.webp");
+  m.setHideWatermarked(false);
+  assert.equal(files(m.candidates(phone("ONEPLUS", "ONEPLUS 15"), repo))[0], "ONEPLUS-15.jpg");
 });

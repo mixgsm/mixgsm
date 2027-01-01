@@ -764,6 +764,35 @@ const DUPLICATE_PHOTO_FILES = new Set([
   'redmi-17-6.webp'
 ].map(f => f.toLowerCase()));
 
+// DAMGALI FOTOGRAFLAR (1 Ocak 2027): uzerinde baska sitenin yazisi (GSMArena,
+// Weibo) olan dosyalar. Modelin damgasiz fotografi varsa bunlar gosterilmez;
+// yoksa urun gorselsiz kalmasin diye gosterilmeye devam eder.
+const WATERMARKED_PHOTO_FILES = new Set([
+  'INFINIX-SMART-20.jpg','IPHONE-18-PRO-MAX.jpg','IPHONE-18-PRO.jpg','MI-15T-2.jpg',
+  'MI-15T-PRO-2.jpg','MI-15T-PRO-3.jpg','MI-15T-PRO.jpg','MI-15T.jpg',
+  'MI-17-PRO.jpg','MI-17-ULTRA.jpg','MI-17.jpg','MI-17T-PRO.jpg',
+  'MI-17T.jpg','oneplus-15-2.jpg','ONEPLUS-15.jpg','POCO-F9-PRO.jpg',
+  'POCO-F9-ULTRA.jpg','POCO-X8-PRO-2.jpg','REDMAGIC-11-PRO.jpg','REDMI-NOTE-14-PRO-5G-2.jpg',
+  'REDMI-NOTE-14-PRO-5G-3.jpg','REDMI-NOTE-14-PRO-5G-4.jpg','REDMI-NOTE-14-PRO-PLUS-5G-2.jpg','REDMI-NOTE-14-PRO-PLUS-5G-3.jpg',
+  'REDMI-NOTE-14-PRO-PLUS-5G.jpg','REDMI-NOTE-15-PRO-5G.jpg','REDMI-NOTE-15-PRO-PLUS-5G-4.jpg','REDMI-NOTE-15-PRO-PLUS-5G.jpg',
+  'REDMI-NOTE-17-PRO-MAX.jpg','SAMSUNG-S26-ULTRA.jpg','SAMSUNG-Z-FOLD-7.jpg','xiaomi-17-1.webp',
+  'xiaomi-17-2.jpg','xiaomi-17-3.jpg','xiaomi-17-pro-2.jpg','xiaomi-17-pro-max-2.jpg',
+  'xiaomi-17-pro-max-3.jpg','xiaomi-17-ultra-2.jpg','xiaomi-17-ultra-3.jpg','xiaomi-17-ultra-8.webp',
+  'xiaomi-17t-1.jpg','xiaomi-17t-2.jpg','xiaomi-17t-pro-2.jpg','xiaomi-redmi-note-17-1.jpg',
+  'xiaomi-redmi-note-17-2.jpg','xiaomi-redmi-note-17-pro-2.jpg','xiaomi-redmi-note-17-pro-max-2.jpg','xiaomi-redmi-note-17-pro.jpg',
+].map(f => f.toLowerCase()));
+let HIDE_WATERMARKED_PHOTOS = true;
+const isWatermarkedPhoto = file => WATERMARKED_PHOTO_FILES.has(String(file).toLowerCase());
+// Damgasizlar arasinda ana fotograf olmasi istenen dosya; modelin TUM hafiza
+// varyantlarinda one gelir (yoksa sira numarasi ve varyant sirasi gecerli).
+const CLEAN_LEAD_PHOTOS = {
+  'IPHONE|IPHONE-18-PRO': 'iphone-18-pro-1.webp',
+  'IPHONE|IPHONE-18-PRO-MAX': 'iphone-18-pro-max-6.webp',
+  'XIAOMI|MI-17-PRO-MAX': 'MI-17-PRO-MAX.webp',
+  'XIAOMI|MI-17T': 'xiaomi-17t-6.webp',
+  'XIAOMI|MI-17T-PRO': 'xiaomi-17t-pro-7.webp'
+};
+
 // Sabit listede eslesme bulunamayan YENI urunler icin, sadece ihtiyac aninda
 // GitHub'daki fotograf klasorunun canli listesiyle bir kez tamamlanir.
 let EXTRA_PHOTO_FILES = [];
@@ -1230,15 +1259,29 @@ function imageCandidatesForProductRaw(p) {
   // DEPOLAMA VARYANTI: kazanan model dosyasının "-256GB / -512GB / -1TB"
   // uzantılı hali varsa öne alınır (yalnız kazanan dosyanın adı temel
   // alındığı için başka modelle karışamaz; RAM dikkate alınmaz).
-  const variantFile = storageVariantFile(winner, p.s, allPhotoFiles);
+  let variantFile = storageVariantFile(winner, p.s, allPhotoFiles);
+
+  // DAMGASIZ FOTOĞRAF: galeri aynı kurallarla kurulur; içinde damgasız dosya
+  // varsa damgalılar çıkarılır. Başka modelin fotoğrafı asla eklenmez.
+  let gallery = [winner].concat(sameModelPhotos(p, winner, allPhotoFiles));
+  let near = nearTop;
+  let leadFixed = false;
+  const cleanPhotos = HIDE_WATERMARKED_PHOTOS ? gallery.filter(f => !isWatermarkedPhoto(f)) : [];
+  if (cleanPhotos.length) {
+    const lead = CLEAN_LEAD_PHOTOS[`${cleanImageName(p.b)}|${cleanImageName(p.m)}`];
+    leadFixed = cleanPhotos.includes(lead);
+    gallery = leadFixed ? [lead].concat(cleanPhotos.filter(f => f !== lead)) : cleanPhotos;
+    near = nearTop.filter(f => !isWatermarkedPhoto(f));
+    if (isWatermarkedPhoto(variantFile)) variantFile = '';
+  }
 
   // VARYANT FOTOĞRAFI: Sheet görseli ya da hafıza dosyası yoksa modelin
   // fotoğrafları bu varyantın sırasından başlar (galeri hepsini tutar).
-  const shift = sheetImage || variantFile ? 0 : (p.photoVariant || 0);
-  const modelFiles = rotatePhotosForVariant([winner].concat(sameModelPhotos(p, winner, allPhotoFiles)), shift);
+  const shift = sheetImage || variantFile || leadFixed ? 0 : (p.photoVariant || 0);
+  const modelFiles = rotatePhotosForVariant(gallery, shift);
 
   const files = [variantFile]
-    .concat(modelFiles, nearTop)
+    .concat(modelFiles, near)
     .filter(Boolean);
   const urls = uniqueImageUrls([sheetImage].concat(files.map(githubPhotoUrl)));
   return urls.slice(0, MAX_PRODUCT_IMAGES);
